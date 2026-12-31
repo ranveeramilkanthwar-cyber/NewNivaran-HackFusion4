@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Profile &amp; Preferences</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.04); }
+    }
+    .animate-float-slow { animation: floatSlow 9s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col relative overflow-x-hidden pb-20">
+
+  <!-- Ambient Motion Glass Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="animate-float-slow absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-primary-container opacity-75 blur-3xl"></div>
+    <div class="animate-float-slow absolute top-1/3 -left-24 w-96 h-96 rounded-full bg-warning-container opacity-55 blur-3xl" style="animation-delay: -4s;"></div>
+    <div class="animate-float-slow absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-primary-container opacity-65 blur-3xl" style="animation-delay: -7s;"></div>
+  </div>
+
+  <!-- Unified Header -->
+  <header class="sticky top-0 z-50 bg-surface-card/90 backdrop-blur-xl border-b border-outline">
+    <div class="mx-auto py-2.5 min-h-[4rem] flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.history.length > 1 ? window.history.back() : (location.href='/home')" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Go back" title="Back">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <a href="/home" class="group flex items-center gap-2.5 ml-1">
+          <span class="w-11 h-11 rounded-xl bg-white/95 border border-outline shadow-sm flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-110"><img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Website Icon" class="nn-brand-logo-img w-full h-full object-contain"/></span>
+          <div>
+            <span class="font-headline text-title-md text-on-surface block">NewNivaran</span>
+            <span class="text-label-sm text-on-surface-variant hidden sm:block">Account Profile &amp; Preferences</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <a href="/home" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary shrink-0" aria-label="Home" title="Home">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full mx-auto py-8 sm:py-10 flex flex-col gap-6 max-w-full px-4 sm:px-6 lg:px-8">
+
+    <!-- Frosted Glass Hero Identity Card -->
+    <section class="nn-glass-profile-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+        <div class="relative shrink-0">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-primary to-primary-highlight text-on-primary flex items-center justify-center shadow-lg border-4 border-white/80 dark:border-slate-700/80">
+            <span id="profile-hero-initials" class="font-display text-headline-lg text-white" data-nn-no-translate="1">NN</span>
+          </div>
+          <span id="profile-verified-dot" class="hidden absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center" title="Verified Citizen">
+            <span class="material-symbols-outlined text-[12px] text-white" aria-hidden="true">check</span>
+          </span>
+        </div>
+        <div class="min-w-0 flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="profile-hero-id" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm">Citizen Portal</span>
+            <span id="profile-hero-tg-pill" class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-mono text-label-sm">Telegram Alerts</span>
+          </div>
+          <h1 id="profile-hero-name" class="font-display text-headline-md sm:text-headline-lg text-on-surface truncate" data-nn-no-translate="1">Your Profile</h1>
+          <p id="profile-hero-sub" class="text-body-md text-on-surface-variant font-mono">Nanded District • AES-256-GCM Encrypted</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto justify-start md:justify-end">
+        <a href="/citizen/grievances" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-outline-strong bg-surface/80 text-on-surface hover:border-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">assignment</span>
+          <span>My Grievances</span>
+        </a>
+        <button id="profile-top-save-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-highlight font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span>Save All Changes</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2-Column Glassmorphism Bento Settings Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Column 1 (7 cols): Personal Details, Location Defaults & Language/Theme Studio -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- Glass Card 1: Personal Identity & Nanded Location -->
+        <section class="nn-glass-profile-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span></span>
+              <div>
+                <h2 class="font-headline text-title-md text-on-surface">Personal Details &amp; Location</h2>
+                <p class="text-label-sm text-on-surface-variant">Pre-fills new grievances &amp; keeps alerts accurate for your ward.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-on-surface">Full Name</span>
+              <input id="profile-full-name" type="text" placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-lg text-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Verified Indian Mobile (+91)</span>
+              <input id="profile-phone-readonly" type="text" readonly placeholder="+91 ******0000" class="w-full px-4 py-2.5 rounded-xl border border-outline bg-surface-variant/70 font-mono text-body-md text-on-surface-variant cursor-not-allowed">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Email Address (Optional)</span>
+              <input id="profile-email" type="email" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Default Taluka (16 Talukas)</span>
+              <select id="profile-taluka" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+                <option value="Nanded">Nanded</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Default Ward / Locality</span>
+              <select id="profile-ward" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+                <option value="">Select Ward / Locality...</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Glass Card 2: Language, Theme & Senior Accessibility Studio -->
+        <section class="nn-glass-profile-card rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-outline">
+            <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span></span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Language, Visual Theme &amp; Accessibility</h2>
+              <p class="text-label-sm text-on-surface-variant">Applies instantly across every page, assistant &amp; voice complaint.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface">Interface &amp; Voice Language (5 Languages)</span>
+            <div id="profile-lang-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2" data-nn-no-translate="1">
+              <button type="button" data-prof-lang="mr" class="px-3 py-2.5 rounded-xl border border-outline-strong bg-surface text-on-surface font-label text-label-sm text-center hover:border-primary">मराठी</button>
+              <button type="button" data-prof-lang="hi" class="px-3 py-2.5 rounded-xl border border-outline-strong bg-surface text-on-surface font-label text-label-sm text-center hover:border-primary">हिंदी</button>
+              <button type="button" data-prof-lang="hg" class="px-3 py-2.5 rounded-xl border border-outline-strong bg-surface text-on-surface font-label text-label-sm text-center hover:border-primary">Hinglish</button>
+              <button type="button" data-prof-lang="mg" class="px-3 py-2.5 rounded-xl border border-outline-strong bg-surface text-on-surface font-label text-label-sm text-center hover:border-primary">Minglish</button>
+              <button type="button" data-prof-lang="en" class="px-3 py-2.5 rounded-xl border border-outline-strong bg-surface text-on-surface font-label text-label-sm text-center hover:border-primary col-span-2 sm:col-span-1">English</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface">Visual Theme (2 Light &amp; 2 Dark)</span>
+            <div id="profile-theme-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-prof-theme="river" class="nn-theme-swatch-card p-3 rounded-xl border border-outline-strong bg-surface/80 text-left flex items-center justify-between gap-2 hover:border-primary">
+                <span class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0A8F83] border-2 border-white shadow"></span><span class="font-label text-label-md text-on-surface">River Daylight</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-mono">Light</span>
+              </button>
+              <button type="button" data-prof-theme="saffron" class="nn-theme-swatch-card p-3 rounded-xl border border-outline-strong bg-surface/80 text-left flex items-center justify-between gap-2 hover:border-primary">
+                <span class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#C2410C] border-2 border-white shadow"></span><span class="font-label text-label-md text-on-surface">Saffron Sunrise</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[11px] font-mono">Light</span>
+              </button>
+              <button type="button" data-prof-theme="midnight" class="nn-theme-swatch-card p-3 rounded-xl border border-outline-strong bg-surface/80 text-left flex items-center justify-between gap-2 hover:border-primary">
+                <span class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D1B2A] border-2 border-sky-400 shadow"></span><span class="font-label text-label-md text-on-surface">Midnight Indigo</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-mono">Dark</span>
+              </button>
+              <button type="button" data-prof-theme="emerald-night" class="nn-theme-swatch-card p-3 rounded-xl border border-outline-strong bg-surface/80 text-left flex items-center justify-between gap-2 hover:border-primary">
+                <span class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#05130E] border-2 border-emerald-400 shadow"></span><span class="font-label text-label-md text-on-surface">Emerald Aurora</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-mono">Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="flex-1 min-w-[230px] flex items-center gap-3 p-3.5 rounded-xl bg-primary-container/55 border border-outline cursor-pointer">
+              <input id="profile-senior" type="checkbox" class="w-5 h-5 rounded border-outline-strong text-primary">
+              <span class="text-body-md text-on-surface font-medium">Senior Citizen Mode (60+) — Large High-Contrast Text</span>
+            </label>
+            <button id="profile-test-voice" type="button" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-outline-strong bg-surface text-on-surface hover:border-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">volume_up</span>
+              <span>Test Voice Output</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Column 2 (5 cols): Telegram Alerts, Password Security & Sign Out -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+
+        <!-- Glass Card 3: Telegram Bot Notifications & Privacy -->
+        <section class="nn-glass-profile-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span></span>
+              <div>
+                <h2 class="font-headline text-title-md text-on-surface">Telegram Notifications &amp; Privacy</h2>
+                <p class="text-label-sm text-on-surface-variant">Private updates, OTPs &amp; repair photos for your tickets only.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-surface/80 border border-outline flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="block font-label text-label-md text-on-surface">Private Bot Status (@Newnivaran_bot)</span>
+              <span id="profile-tg-status-text" class="text-label-sm text-on-surface-variant">Checking verification status...</span>
+            </div>
+            <a id="profile-tg-link-btn" href="https://t.me/Newnivaran_bot?start=verify" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-on-primary font-label text-label-sm hover:bg-primary-highlight shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+              <span>Open Telegram Bot</span>
+            </a>
+          </div>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-surface/80 border border-outline cursor-pointer">
+            <input id="profile-tg-alerts" type="checkbox" checked class="w-5 h-5 rounded border-outline-strong text-primary">
+            <span class="text-body-md text-on-surface">Send live grievance status messages &amp; site completion images to my verified Telegram</span>
+          </label>
+
+          <div class="p-3.5 rounded-xl bg-surface/80 border border-outline flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="block font-label text-label-md text-on-surface">WhatsApp Alerts (Twilio Sandbox / Live)</span>
+              <span id="profile-wa-status-text" class="text-label-sm text-on-surface-variant">Checking WhatsApp status...</span>
+            </div>
+            <a id="profile-wa-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-label text-label-sm hover:bg-emerald-700 shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span>Open WhatsApp</span>
+            </a>
+          </div>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-surface/80 border border-outline cursor-pointer">
+            <input id="profile-wa-alerts" type="checkbox" checked class="w-5 h-5 rounded border-outline-strong text-primary">
+            <span class="text-body-md text-on-surface">Send OTP, live grievance updates &amp; repair photos to my WhatsApp (2-way complaint support enabled)</span>
+          </label>
+        </section>
+
+        <!-- Glass Card 4: Password Security -->
+        <section id="profile-security-card" class="nn-glass-profile-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-outline">
+            <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_reset</span></span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Security &amp; Change Password</h2>
+              <p class="text-label-sm text-on-surface-variant">Argon2id hashed password protection.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Current Password</span>
+              <input id="profile-cur-pass" type="password" placeholder="Enter current password" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">New Password (min 6 characters)</span>
+              <input id="profile-new-pass" type="password" minlength="6" placeholder="Create new password" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Confirm New Password</span>
+              <input id="profile-confirm-pass" type="password" minlength="6" placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-strong bg-surface text-body-md text-on-surface">
+            </label>
+            <button id="profile-pass-btn" type="button" class="w-full py-2.5 px-4 rounded-xl border border-primary bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-md">
+              Update Account Password
+            </button>
+          </div>
+        </section>
+
+        <!-- Glass Card 5: Save & Account Sign Out (Strictly Inside Profile Page) -->
+        <section class="nn-glass-profile-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+          <button id="profile-save-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-primary text-on-primary hover:bg-primary-highlight font-label text-title-md shadow-sm inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span>Save Profile &amp; Preferences</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <a href="/submit" class="py-2.5 px-3 rounded-xl border border-outline-strong bg-surface text-on-surface hover:border-primary font-label text-label-sm text-center inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">edit_note</span>
+              <span>File Grievance</span>
+            </a>
+            <a href="/track" class="py-2.5 px-3 rounded-xl border border-outline-strong bg-surface text-on-surface hover:border-primary font-label text-label-sm text-center inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">track_changes</span>
+              <span>Track Ticket</span>
+            </a>
+          </div>
+
+          <div class="pt-3 mt-1 border-t border-outline flex flex-col gap-2.5">
+            <button id="profile-signout-btn" type="button" class="w-full py-3 px-4 rounded-xl border border-urgent/50 bg-urgent-container text-on-urgent-container hover:bg-urgent hover:text-on-urgent font-label text-label-lg inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+              <span>Sign Out</span>
+            </button>
+
+            <div id="profile-delete-wrap" class="flex flex-col items-end gap-2 pt-1">
+              <button id="profile-delete-account-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-urgent/45 bg-surface text-urgent hover:bg-urgent hover:text-on-urgent font-label text-[12px] transition-colors">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete_forever</span>
+                <span>Delete My Account</span>
+              </button>
+
+              <div id="profile-delete-confirm-box" class="hidden w-full p-3 rounded-xl border border-urgent/60 bg-urgent-container/80 text-on-urgent-container flex flex-col gap-2.5 text-left">
+                <p class="text-label-sm font-medium leading-snug">Permanently delete your profile, drafts, NIVA chat history, Telegram &amp; WhatsApp links? Your past grievances will remain anonymized as Guest history.</p>
+                <div class="flex items-center justify-end gap-2">
+                  <button id="profile-delete-cancel-btn" type="button" class="px-3 py-1 rounded-lg border border-outline-strong bg-surface text-on-surface font-label text-label-sm">Cancel</button>
+                  <button id="profile-delete-confirm-btn" type="button" class="px-3 py-1 rounded-lg bg-urgent text-on-urgent font-label text-label-sm hover:opacity-90">Confirm Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+</body></html>

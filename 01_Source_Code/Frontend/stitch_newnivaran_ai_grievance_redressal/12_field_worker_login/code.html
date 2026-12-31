@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Field Worker Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>/* NewNivaran Glassmorphism & Interactive Motion Theme */
+:root {
+  --nn-accent: #0D968A;
+  --nn-accent-soft: #E8F6F4;
+  --nn-glass-alpha: 0.78;
+  --nn-glass-blur: 18px;
+  --nn-btn-radius: 0.75rem;
+}
+
+/* Frosted Glass Surfaces */
+.bg-surface-card {
+  background-color: rgba(255, 255, 255, var(--nn-glass-alpha)) !important;
+  backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  box-shadow: 0 8px 30px rgba(15, 41, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+article.bg-surface-card:hover,
+section.bg-surface-card:hover {
+  box-shadow: 0 14px 38px rgba(10, 143, 131, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glass Header & Sidebar */
+header.sticky,
+aside#officer-sidebar {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Dynamic Accent Overrides */
+.bg-primary {
+  background-color: var(--nn-accent) !important;
+}
+.bg-primary-container {
+  background-color: var(--nn-accent-soft) !important;
+}
+.border-primary {
+  border-color: var(--nn-accent) !important;
+}
+
+/* Button & Interactive Micro-animations */
+a[class*="rounded-"],
+button[class*="rounded-"] {
+  border-radius: var(--nn-btn-radius);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+a:hover .material-symbols-outlined,
+button:hover .material-symbols-outlined {
+  transform: scale(1.12) translateY(-1px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Scale Performance: Edge-fast rendering for millions of concurrent users */
+main > section,
+main > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Senior Citizen & Adult Accessibility Mode (A+ Large Text & High Contrast) */
+body.nn-senior-mode {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.nn-senior-mode .text-body-md,
+body.nn-senior-mode .text-body-lg,
+body.nn-senior-mode p,
+body.nn-senior-mode td {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+body.nn-senior-mode .text-label-sm {
+  font-size: 0.9375rem !important;
+}
+body.nn-senior-mode .text-on-surface-variant {
+  color: #2C4347 !important;
+}
+body.nn-senior-mode .border-outline {
+  border-color: #96ABA6 !important;
+}
+body.nn-senior-mode a[class*="rounded-"],
+body.nn-senior-mode button[class*="rounded-"],
+body.nn-senior-mode input,
+body.nn-senior-mode select {
+  min-height: 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-surface-card,
+  a[class*="rounded-"],
+  button[class*="rounded-"],
+  a:hover .material-symbols-outlined,
+  button:hover .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col relative overflow-x-hidden pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-primary-container/70 blur-3xl"></div>
+    <div class="absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-warning-container/40 blur-3xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-surface-card/95 backdrop-blur border-b border-outline">
+    <div class="w-full mx-auto py-3 flex items-center justify-between gap-3 max-w-full px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="window.history.back()" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Go back" title="Back">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <span class="font-headline text-title-md text-on-surface ml-1">Field Worker Portal</span>
+    </div>
+      <a href="../04-officer-login/04_officer_login.html" class="px-3.5 py-2 rounded-xl border border-outline bg-surface-card text-label-sm font-label text-on-surface hover:border-primary">Officer Portal</a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full mx-auto py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-center max-w-full px-4 sm:px-6 lg:px-8">
+    <section class="md:col-span-5 flex flex-col gap-4">
+      <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">engineering</span>
+        <span>Nanded Field Crew App</span>
+      </span>
+      <h1 class="font-headline text-headline-lg text-on-surface">Field Worker Sign-In</h1>
+      <p class="text-body-md text-on-surface-variant">Sign in with your Department Employee ID or official email and password to view assigned work orders, update live progress, and upload after-work proof.</p>
+      <div class="bg-surface-card border border-outline rounded-2xl p-4 flex flex-col gap-2">
+        <span class="font-label text-label-sm text-on-primary-container">REAL-TIME OFFICER SYNC</span>
+        <p class="text-body-md text-on-surface-variant">Work orders dispatched by District Officers appear here immediately. Status updates sync back to Officer Command.</p>
+      </div>
+    </section>
+
+    <section class="md:col-span-7 bg-surface-card border border-outline rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+      <form id="worker-login-form" action="#" method="post" onsubmit="return false;" class="flex flex-col gap-5">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Employee ID or Crew Email</span>
+          <input id="worker-login-id" type="text" required autocomplete="username" placeholder="Employee ID (e.g. FW-D001) or official email" class="px-4 py-3 rounded-xl border border-outline bg-surface font-mono text-body-lg text-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Password</span>
+          <div class="relative flex items-center">
+            <input id="worker-login-password" type="password" required autocomplete="current-password" placeholder="Enter crew password" class="w-full px-4 py-3 pr-11 rounded-xl border border-outline bg-surface text-body-lg text-on-surface">
+            <button type="button" data-toggle-pw="worker-login-password" aria-label="Show password" class="absolute right-2.5 p-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div id="worker-login-error" class="hidden px-3.5 py-2.5 rounded-xl bg-urgent-container text-on-urgent-container border border-urgent text-label-sm font-label" role="alert"></div>
+
+        <button id="worker-login-submit" type="submit" class="w-full py-3.5 px-6 rounded-xl bg-primary text-on-primary font-label text-title-md hover:bg-primary-highlight inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+          <span>Sign In to Field Dashboard</span>
+        </button>
+      </form>
+      <p class="text-label-sm text-on-surface-variant text-center">Authenticated crew updates sync directly with District Officer Command and Citizen Tracking.</p>
+    </section>
+  </main>
+
+  
+
+</body></html>

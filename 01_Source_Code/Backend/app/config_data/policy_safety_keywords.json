@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "text_safety_keywords": [
+    "sexual harassment", "harassment", "stalking", "molestation", "assault",
+    "child abuse", "child labor", "child labour", "threatened me", "death threat",
+    "live wire", "exposed wire", "electric shock", "demanded bribe",
+    "asked for bribe", "rs 5000 bribe", "extortion"
+  ],
+  "urgency_boost_keywords": [
+    "urgent", "immediate", "emergency", "danger", "shock", "hanging", "sparking",
+    "threat", "flood", "overflow", "contaminated", "stagnating", "child", "harassment",
+    "तात्काळ", "तुरंत", "धोका", "खतरा", "उघडी तार", "पूर"
+  ],
+  "community_impact_categories": [
+    "C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008",
+    "C009", "C010", "C011", "C012", "C020", "C021", "C023", "C027"
+  ],
+  "priority_severity_weights": {
+    "CRITICAL": 1.0,
+    "HIGH": 0.80,
+    "MEDIUM": 0.56,
+    "LOW": 0.34
+  },
+  "geo_verified_proof_rules": {
+    "force_priority": "CRITICAL",
+    "min_holistic_score": 96.0,
+    "score_bonus": 22.0
+  },
+  "lifecycle_progress_pct": {
+    "Submitted": 15,
+    "ASSIGNED": 30,
+    "ACCEPTED": 45,
+    "EN_ROUTE": 60,
+    "ON_SITE": 75,
+    "WORK_COMPLETED": 88,
+    "Policy Held": 38,
+    "Disputed": 55,
+    "Resolved": 92,
+    "Closed": 100
+  }
+}

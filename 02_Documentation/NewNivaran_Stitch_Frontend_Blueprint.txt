@@ -1,0 +1,62 @@
+================================================================================
+  NEWNIVARAN — HUMANIZED STITCH & PYTHON FRONTEND BLUEPRINT (8 PAGES)
+  Warm Civic-Editorial Design (Zero Robotic "AI Look", Zero Clunky Gov Look)
+================================================================================
+
+1. HUMANIZED VISUAL DESIGN TOKENS
+---------------------------------
+Visual Vibe:
+  Calm, grounded civic craft — like an approachable local helpdesk mixed with
+  Apple Wallet & Linear. No neon purple gradients, no robotic chatbot avatars,
+  no clunky gov.in blue-and-yellow tables.
+
+Color Palette:
+  - Canvas (Warm Stone Paper) : #FAF8F5
+  - Surface Cards             : #FFFFFF (1px solid #E6E1D8, soft shadow)
+  - Primary River Teal        : #0E6F67 (Hover #0A5650, Tint #E6F2F0)
+  - Alert Terracotta          : #C85A32 (Tint #FCEEE8) — sensitive / urgent
+  - SLA Amber                 : #B45309 (Tint #FEF4E4) — approaching breach
+  - Resolved Green            : #15803D (Tint #EAF7EE)
+  - Charcoal Ink              : #1A262B
+  - Muted Warm Slate          : #5B6B73
+
+Typography:
+  - UI & Headings             : "Plus Jakarta Sans" / "Inter"
+  - Marathi & Hindi           : "Noto Sans Devanagari"
+  - Ticket IDs & Numbers      : "JetBrains Mono"
+
+
+2. THE 8 INTERCONNECTED PAGES (ROUTES & CONNECTIONS)
+----------------------------------------------------
+  Citizen Pages (Shared Warm Top Navbar):
+    1. 01_landing.html             (/)                  Hero, Voice CTA, Quick Track, Live Stats
+    2. 02_submit_chat.html         (/submit)            Voice/Text Marathi/Hindi/English Chat + Confirm Draft
+    3. 03_track_ticket.html        (/track & /track/{id}) Live 5-Step SSE Timeline, SLA, Confirm/Dispute
+
+  Officer & Admin Pages (Login + Shared Persistent Left Sidebar):
+    4. 04_officer_login.html       (/officer/login)     Zero-Trust Login + 1-Click Demo Role Switcher
+    5. 05_officer_queue.html       (/officer/queue)     Priority Queue, Protected Pins, Confidence Pills
+    6. 06_officer_case_detail.html (/officer/cases/{id}) Explainability Drawer, Top-K Evidence, Unmask, Actions
+    7. 07_clusters_sla.html        (/officer/radar)     Duplicate Incident Clusters + Pre-Breach SLA Radar
+    8. 08_analytics_map.html       (/officer/analytics) Nanded 16-Taluka Hotspot Map, Dept KPIs, Audit & Langfuse
+
+
+3. NOTE ON STITCH INTEGRATION
+-----------------------------
+Our Python build already generates clean, responsive, fully wired versions of
+all 8 pages in `newnivaran_project/app/web/templates/` so your project works
+100% out of the box for judges. If you also design custom versions in Google
+Stitch using the palette and routes above, dropping them into `templates/`
+wires cleanly into the exact same FastAPI REST & SSE endpoints:
+  - GET  /api/v1/public/stats
+  - POST /api/v1/intake/transcribe
+  - POST /api/v1/intake/draft
+  - POST /api/grievances
+  - GET  /api/grievances/{id}  &  GET /api/grievances/{id}/stream (SSE)
+  - POST /api/v1/grievances/{id}/confirm  &  /dispute
+  - POST /api/v1/auth/login
+  - GET  /api/v1/officer/queue  &  GET /api/v1/officer/cases/{id}
+  - PATCH /api/grievances/{id}/assign  &  /status
+  - POST /api/v1/officer/cases/{id}/unmask  &  POST /api/work-orders
+  - GET  /api/v1/clusters  &  GET /api/v1/sla/alerts  &  GET /api/audit-logs
+================================================================================

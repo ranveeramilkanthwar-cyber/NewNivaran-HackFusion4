@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "district": "Nanded",
+  "state": "Maharashtra",
+  "h3_resolution": 7,
+  "talukas": {
+    "Nanded":       { "lat": 19.1383, "lng": 77.3210, "marathi": "नांदेड" },
+    "Ardhapur":     { "lat": 19.2869, "lng": 77.3812, "marathi": "अर्धापूर" },
+    "Mudkhed":      { "lat": 19.1670, "lng": 77.5150, "marathi": "मुदखेड" },
+    "Bhokar":       { "lat": 19.2167, "lng": 77.6667, "marathi": "भोकर" },
+    "Biloli":       { "lat": 18.7700, "lng": 77.7300, "marathi": "बिलोली" },
+    "Degloor":      { "lat": 18.5494, "lng": 77.5758, "marathi": "देगलूर" },
+    "Kandhar":      { "lat": 18.8800, "lng": 77.2000, "marathi": "कंधार" },
+    "Loha":         { "lat": 18.9667, "lng": 77.1000, "marathi": "लोहा" },
+    "Naigaon":      { "lat": 18.8560, "lng": 77.4500, "marathi": "नायगाव" },
+    "Hadgaon":      { "lat": 19.4950, "lng": 77.6670, "marathi": "हदगाव" },
+    "Kinwat":       { "lat": 19.6330, "lng": 78.2000, "marathi": "किनवट" },
+    "Mahur":        { "lat": 19.8320, "lng": 77.9150, "marathi": "माहूर" },
+    "Dharmabad":    { "lat": 18.8980, "lng": 77.8480, "marathi": "धर्माबाद" },
+    "Umri":         { "lat": 19.0480, "lng": 77.6740, "marathi": "उमरी" },
+    "Himayatnagar": { "lat": 19.3730, "lng": 77.8930, "marathi": "हिमायतनगर" },
+    "Mukhed":       { "lat": 18.7040, "lng": 77.3670, "marathi": "मुखेड" }
+  }
+}

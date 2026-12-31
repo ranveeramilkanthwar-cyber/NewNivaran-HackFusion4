@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "silence_counts_as_agreement": false,
+  "reminder_1_hours": 24,
+  "reminder_2_hours": 48,
+  "silent_hold_hours": 72,
+  "urgent_human_flag_hours": 48,
+  "urgent_priorities": ["HIGH", "CRITICAL"]
+}

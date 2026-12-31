@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Speak Your Grievance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatOrb { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(24px, -18px, 0) scale(1.06); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .animate-orb { animation: floatOrb 14s ease-in-out infinite; }
+    .animate-fade-up { animation: fadeUp 0.4s cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-orb, .animate-fade-up { animation: none !important; } }
+  </style>
+  <style>/* NewNivaran Glassmorphism & Interactive Motion Theme */
+:root {
+  --nn-accent: #0D968A;
+  --nn-accent-soft: #E8F6F4;
+  --nn-glass-alpha: 0.78;
+  --nn-glass-blur: 18px;
+  --nn-btn-radius: 0.75rem;
+}
+
+/* Frosted Glass Surfaces */
+.bg-surface-card {
+  background-color: rgba(255, 255, 255, var(--nn-glass-alpha)) !important;
+  backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  box-shadow: 0 8px 30px rgba(15, 41, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+article.bg-surface-card:hover,
+section.bg-surface-card:hover {
+  box-shadow: 0 14px 38px rgba(10, 143, 131, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glass Header & Sidebar */
+header.sticky,
+aside#officer-sidebar {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Dynamic Accent Overrides */
+.bg-primary {
+  background-color: var(--nn-accent) !important;
+}
+.bg-primary-container {
+  background-color: var(--nn-accent-soft) !important;
+}
+.border-primary {
+  border-color: var(--nn-accent) !important;
+}
+
+/* Button & Interactive Micro-animations */
+a[class*="rounded-"],
+button[class*="rounded-"] {
+  border-radius: var(--nn-btn-radius);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+a:hover .material-symbols-outlined,
+button:hover .material-symbols-outlined {
+  transform: scale(1.12) translateY(-1px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Scale Performance: Edge-fast rendering for millions of concurrent users */
+main > section,
+main > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Senior Citizen & Adult Accessibility Mode (A+ Large Text & High Contrast) */
+body.nn-senior-mode {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.nn-senior-mode .text-body-md,
+body.nn-senior-mode .text-body-lg,
+body.nn-senior-mode p,
+body.nn-senior-mode td {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+body.nn-senior-mode .text-label-sm {
+  font-size: 0.9375rem !important;
+}
+body.nn-senior-mode .text-on-surface-variant {
+  color: #2C4347 !important;
+}
+body.nn-senior-mode .border-outline {
+  border-color: #96ABA6 !important;
+}
+body.nn-senior-mode a[class*="rounded-"],
+body.nn-senior-mode button[class*="rounded-"],
+body.nn-senior-mode input,
+body.nn-senior-mode select {
+  min-height: 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-surface-card,
+  a[class*="rounded-"],
+  button[class*="rounded-"],
+  a:hover .material-symbols-outlined,
+  button:hover .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Moving Ambient Background -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="animate-orb absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-container opacity-70 blur-3xl"></div>
+    <div class="animate-orb absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-warning-container opacity-50 blur-3xl" style="animation-delay: -6s;"></div>
+  </div>
+
+  <!-- Single-Row Compact Locked Header (Exact Match to My Grievances & Transparency — Zero Extra Height / Thin Line) -->
+  <header class="w-full bg-surface-card border-b border-outline sticky top-0 z-50">
+    <div class="mx-auto py-2 min-h-[3.75rem] flex flex-wrap items-center justify-between gap-2.5 w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="home-back-to-intro" href="/" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Back to Intro" title="Back to Intro">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <a href="01_landing.html" class="group flex items-center gap-2.5 ml-1">
+          <span class="w-11 h-11 rounded-xl bg-white/95 border border-outline shadow-sm flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-110"><img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Website Icon" class="nn-brand-logo-img w-full h-full object-contain"/></span>
+          <span class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">NewNivaran</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <nav aria-label="Primary Citizen Navigation" class="hidden md:flex items-center gap-1.5 lg:gap-2">
+          <a id="home-my-grievances-nav" data-auth-only="citizen" hidden href="../09-citizen-history/09_citizen_history.html" class="hidden items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">My Grievances</a>
+          <a href="../03-track-ticket/03_track_ticket.html" class="px-2.5 lg:px-3 py-2 rounded-md font-label text-label-lg text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Track Ticket</a>
+          <a href="../10-public-transparency/10_public_transparency.html" class="px-2.5 lg:px-3 py-2 rounded-md font-label text-label-lg text-on-surface-variant hover:text-on-surface whitespace-nowrap">District Transparency</a>
+        </nav>
+
+        <a id="home-auth-btn" href="../00-citizen-auth/00_citizen_auth.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/30 whitespace-nowrap shrink-0">Sign In / Register</a>
+
+        <a id="home-home-btn" href="01_landing.html" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary shrink-0" aria-label="Home" title="Home">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </a>
+
+        <button type="button" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')" class="md:hidden p-2 rounded-md border border-outline text-on-surface bg-surface" aria-label="Toggle menu">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden border-t border-outline bg-surface-card px-gutter-md py-3 flex flex-col gap-2">
+      <a id="home-auth-btn-mobile" href="../00-citizen-auth/00_citizen_auth.html" class="py-2 text-label-lg text-on-primary-container font-label">Citizen Sign In / Register</a>
+      <a id="home-my-grievances-mobile" data-auth-only="citizen" hidden href="../09-citizen-history/09_citizen_history.html" class="hidden py-2 text-label-lg text-on-surface font-label">My Grievances &amp; Drafts</a>
+      <a href="../02-submit-chat/02_submit_chat.html" class="py-2 text-label-lg text-on-surface font-label">Start Voice / Text Complaint</a>
+      <a href="../03-track-ticket/03_track_ticket.html" class="py-2 text-label-lg text-on-surface">Track Ticket</a>
+      <a href="../10-public-transparency/10_public_transparency.html" class="py-2 text-label-lg text-on-surface">District Transparency</a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full mx-auto py-gutter-xl md:py-section flex flex-col gap-10 animate-fade-up max-w-full px-4 sm:px-6 lg:px-8">
+
+    <!-- Hero Section -->
+    <section class="bg-surface-card border border-outline rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm">
+      <div class="max-w-3xl flex flex-col gap-6">
+        <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span data-design-text-token="label-sm">Nanded District Citizen Redressal • Live</span>
+        </span>
+
+        <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Just Speak Your Issue. Watch It Get Solved.
+        </h1>
+
+        <p id="hero-sub" class="text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Voice or text in Marathi, Hindi, Hinglish, Minglish, or English — zero forms, instant tracking, and mandatory human protection for sensitive cases.
+        </p>
+
+        <!-- Primary CTA + Quick-Track Bar -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../02-submit-chat/02_submit_chat.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-highlight transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[20px] transition-transform duration-state-change group-hover:scale-110" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-lg">Start Voice / Text Complaint</span>
+          </a>
+
+          <form action="../03-track-ticket/03_track_ticket.html" method="get" class="flex items-center gap-2 p-1.5 rounded-full bg-surface border border-outline-strong flex-1 min-w-[260px] max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant pl-3" aria-hidden="true">search</span>
+            <input type="text" name="id" placeholder="Enter Ticket ID" class="flex-1 bg-transparent border-none text-body-md font-mono text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+            <button type="submit" class="px-4 py-2 rounded-full bg-dark-slate text-on-dark-slate font-label text-label-lg hover:bg-primary-highlight transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]">
+              <span data-design-text-token="label-lg">Track Status</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Category Shortcuts -->
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <span class="text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Common reports:</span>
+          <a href="../02-submit-chat/02_submit_chat.html?cat=C004" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline text-label-sm text-on-surface hover:border-primary transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">water_drop</span>
+            <span>No Water Supply</span>
+          </a>
+          <a href="../02-submit-chat/02_submit_chat.html?cat=C001" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline text-label-sm text-on-surface hover:border-primary transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">edit_road</span>
+            <span>Damaged Road</span>
+          </a>
+          <a href="../02-submit-chat/02_submit_chat.html?cat=C010" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline text-label-sm text-on-surface hover:border-primary transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[15px] text-warning" aria-hidden="true">bolt</span>
+            <span>Exposed Wire</span>
+          </a>
+          <a href="../02-submit-chat/02_submit_chat.html?conf=1" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-urgent-container border border-urgent text-label-sm text-on-urgent-container hover:bg-urgent hover:text-on-urgent transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+            <span>Confidential Report</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Department Directory Glassmorphism Round-Scroll Carousel (All 20 Dataset Departments) -->
+    <section id="nn-home-departments" class="w-full flex flex-col gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">domain</span>
+            <span>Department Directory • Click to File Directly</span>
+          </span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Choose a Department to File Grievance</h2>
+          <p class="text-body-md text-on-surface-variant">Click any department below — it opens the grievance box with that department selected so you just share your problem and area.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="dept-scroll-prev" type="button" title="Scroll Left" aria-label="Scroll departments left" class="p-2 rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="dept-scroll-pause" type="button" title="Pause / Resume Scroll" aria-label="Pause or resume horizontal scroll" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-card border border-outline text-label-sm font-label text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+            <span>Pause</span>
+          </button>
+          <button id="dept-scroll-next" type="button" title="Scroll Right" aria-label="Scroll departments right" class="p-2 rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="nn-dept-marquee-viewport" class="nn-dept-marquee-viewport rounded-2xl py-1">
+        <div id="nn-dept-marquee-track" class="nn-dept-marquee-track" aria-live="off">
+          <div class="nn-dept-glass-card p-6 items-center justify-center text-label-sm text-on-surface-variant">Loading departments...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Card Trust Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-3 h-full">
+        <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Speak Naturally</h2>
+        <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Talk or type in Marathi, Hindi, Hinglish, Minglish, or English. Our Intake Agent structures your complaint and asks only what is missing.
+        </p>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-3 h-full">
+        <div class="w-12 h-12 rounded-xl bg-urgent-container text-on-urgent-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Humans Guard Sensitive Cases</h2>
+        <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Zero AI auto-closure on sensitive reports. Identity-hiding encryption masks your name and contact end-to-end.
+        </p>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-3 h-full">
+        <div class="flex items-center justify-between gap-3">
+          <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+          </div>
+          <img src="/static/icons/magnifier_search_bug.svg?v=20261227n" alt="Animated discovery magnifier" class="w-16 h-16 rounded-lg shrink-0 pointer-events-none select-none"/>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Real-Time Transparency</h2>
+        <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Follow every agentic step live, inspect why a decision was made, and dispute any closure with one click.
+        </p>
+      </article>
+    </section>
+
+    <!-- Live District Pulse Strip (Real Submissions Only, Starts at 0) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-1">
+        <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active Departments</span>
+        <span id="kpi-depts" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">20</span>
+        <span id="kpi-depts-sub" class="text-label-sm text-on-primary-container" data-design-text-token="label-sm">District Connected</span>
+      </div>
+      <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-1">
+        <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Resolved Cases</span>
+        <span id="kpi-resolved" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">0</span>
+        <span id="kpi-resolved-sub" class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">of 0 live cases</span>
+      </div>
+      <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-1">
+        <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active Open Cases</span>
+        <span id="kpi-open" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">0</span>
+        <span id="kpi-open-sub" class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">16 Nanded Talukas</span>
+      </div>
+      <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-1">
+        <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Protected Cases</span>
+        <span id="kpi-protected" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">0</span>
+        <span class="text-label-sm text-on-urgent-container" data-design-text-token="label-sm">Human Review on Sensitive</span>
+      </div>
+    </section>
+
+    <!-- Original Nanded District & City Interactive Map (All 16 Talukas & City Pin-Points) -->
+    <section id="nn-home-nanded-map" class="w-full"></section>
+
+  </main>
+
+  <footer class="w-full border-t border-outline bg-surface-card py-gutter-lg">
+    <div class="mx-auto flex flex-wrap items-center justify-between gap-4 text-label-sm text-on-surface-variant w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <span>NewNivaran Civic-Tech Platform • Nanded District Civic Grievance Redressal Platform</span>
+      <div class="flex items-center gap-4">
+        <a href="../02-submit-chat/02_submit_chat.html" class="hover:text-on-surface">File Complaint</a>
+        <a href="../03-track-ticket/03_track_ticket.html" class="hover:text-on-surface">Track Ticket</a>
+        <a href="../10-public-transparency/10_public_transparency.html" class="hover:text-on-surface">Transparency</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body></html>

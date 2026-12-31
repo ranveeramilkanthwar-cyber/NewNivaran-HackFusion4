@@ -1,0 +1,40 @@
+{
+  "name": "04 - NewNivaran Proactive SLA Pre-Breach Monitor & Escalation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "newnivaran-sla-escalation",
+        "responseMode": "responseNode"
+      },
+      "id": "nn-wf04-trigger",
+      "name": "SLA Breach Risk Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn [{ json: { accepted: true, channel: 'SUPERVISOR_SLA_ESCALATION', grievance_id: b.grievance_id, department_id: b.department_id, sla_breach_risk: b.sla_breach_risk, priority: 'CRITICAL' } }];"
+      },
+      "id": "nn-wf04-esc",
+      "name": "Notify District Supervisor Before Breach",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}" },
+      "id": "nn-wf04-resp",
+      "name": "Respond Supervisor Escalated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 260]
+    }
+  ],
+  "connections": {
+    "SLA Breach Risk Webhook Trigger": { "main": [[{ "node": "Notify District Supervisor Before Breach", "type": "main", "index": 0 }]] },
+    "Notify District Supervisor Before Breach": { "main": [[{ "node": "Respond Supervisor Escalated", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

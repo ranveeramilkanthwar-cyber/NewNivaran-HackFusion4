@@ -1,0 +1,2029 @@
+/* NewNivaran Calm Static Backgrounds + Seamless Merged Boundaries + 2 Light & 2 Dark Themes */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root,
+html[data-nn-theme="river"] {
+  --nn-page-bg: #EEF6F4;
+  --nn-card-bg: rgba(255, 255, 255, 0.78);
+  --nn-surface-alt: #E5F1EE;
+  --nn-border: transparent;
+  --nn-border-strong: transparent;
+  --nn-input-bg: rgba(255, 255, 255, 0.92);
+  --nn-card-shadow: 0 8px 26px -14px rgba(15, 41, 46, 0.10);
+  --nn-accent: #0A8F83;
+  --nn-accent-soft: #E5F6F3;
+  color-scheme: light;
+}
+
+/* Light Theme 2: Saffron Sunrise (Light) */
+html[data-nn-theme="saffron"] {
+  --nn-page-bg: #FCF4E8;
+  --nn-card-bg: rgba(255, 253, 249, 0.80);
+  --nn-surface-alt: #F6EAD8;
+  --nn-border: transparent;
+  --nn-border-strong: transparent;
+  --nn-input-bg: rgba(255, 253, 250, 0.94);
+  --nn-card-shadow: 0 8px 26px -14px rgba(124, 45, 18, 0.10);
+  --nn-accent: #C2410C;
+  --nn-accent-soft: #FFEDD5;
+  color-scheme: light;
+}
+
+/* Dark Theme 1: Midnight Indigo (Dark) — High-Contrast Luminance >= 7:1 */
+html[data-nn-theme="midnight"] {
+  --nn-page-bg: #08131F;
+  --nn-surface-dark: #0D1B2A;
+  --nn-card-dark: rgba(17, 34, 52, 0.78);
+  --nn-variant-dark: rgba(13, 27, 42, 0.88);
+  --nn-border-dark: transparent;
+  --nn-border-strong: transparent;
+  --nn-text-dark: #F8FAFC;
+  --nn-muted-dark: #CBD5E1;
+  --nn-accent: #0D9488;
+  --nn-accent-bright: #5EEAD4;
+  --nn-accent-soft: rgba(20, 184, 166, 0.24);
+  --nn-map-halo: rgba(8, 19, 31, 0.95);
+  color-scheme: dark;
+}
+
+/* Dark Theme 2: Emerald Aurora (Dark) — High-Contrast Luminance >= 7:1 */
+html[data-nn-theme="emerald-night"] {
+  --nn-page-bg: #06140F;
+  --nn-surface-dark: #0A1E17;
+  --nn-card-dark: rgba(13, 37, 28, 0.78);
+  --nn-variant-dark: rgba(10, 30, 23, 0.88);
+  --nn-border-dark: transparent;
+  --nn-border-strong: transparent;
+  --nn-text-dark: #F0FDF4;
+  --nn-muted-dark: #D1FAE5;
+  --nn-accent: #059669;
+  --nn-accent-bright: #6EE7B7;
+  --nn-accent-soft: rgba(16, 185, 129, 0.24);
+  --nn-map-halo: rgba(6, 20, 15, 0.95);
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--nn-page-bg) !important;
+  scroll-behavior: smooth;
+  overflow-x: clip !important;
+}
+
+body {
+  position: relative;
+  background-color: var(--nn-page-bg) !important;
+  overflow-x: clip !important;
+  padding-bottom: 5.5rem !important;
+  min-height: 100vh;
+  transition: color 220ms ease, background-color 220ms ease;
+}
+
+/* Remove side boundaries across all devices & auto-resize fluidly to edges */
+.max-w-7xl,
+body > header > div,
+body > main,
+body > footer > div {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body > main,
+body > header > div,
+body > footer > div {
+  padding-left: clamp(0.75rem, 2.1vw, 2.25rem) !important;
+  padding-right: clamp(0.75rem, 2.1vw, 2.25rem) !important;
+}
+
+main > *,
+section,
+article,
+aside {
+  min-width: 0;
+}
+
+/* Moving backgrounds removed globally across every page */
+body::before,
+body::after,
+#nn-motion-layer,
+#nn-motion-canvas,
+body > div[aria-hidden="true"].pointer-events-none.fixed.inset-0 {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+.animate-orb,
+.animate-orb-1,
+.animate-orb-2,
+.animate-float-slow {
+  animation: none !important;
+}
+
+/* Keep page content cleanly above animated motion background without breaking sticky headers */
+body > header,
+body > main,
+body > footer,
+body > aside,
+body > section,
+body > div:not(#nn-motion-layer):not(#nn-a11y-dock):not(#nn-live-toast):not(#nn-map-modal):not(#nn-startup-intro) {
+  position: relative;
+  z-index: 10;
+}
+
+body > header.sticky,
+header.sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+}
+
+#nn-a11y-dock {
+  position: relative !important;
+  z-index: 25 !important;
+  max-width: calc(100vw - 1.5rem);
+}
+
+#nn-map-modal {
+  z-index: 75 !important;
+}
+
+#nn-live-toast {
+  z-index: 90 !important;
+}
+
+/* Light Theme 1 & 2 text & accent overrides (WCAG AA >= 4.5:1) */
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .text-on-surface-variant {
+  color: #365257 !important;
+}
+html[data-nn-theme="saffron"] .text-on-surface-variant {
+  color: #4A3326 !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) footer a,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) footer span {
+  color: #274449 !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) footer a:hover {
+  color: #0F766E !important;
+}
+.text-primary {
+  color: #0F766E !important;
+}
+.text-success {
+  color: #047857 !important;
+}
+.text-warning {
+  color: #92400E !important;
+}
+.text-urgent {
+  color: #B91C1C !important;
+}
+html[data-nn-theme="saffron"] .bg-surface {
+  background-color: rgba(255, 249, 240, 0.74) !important;
+}
+html[data-nn-theme="saffron"] .bg-primary {
+  background-color: #C2410C !important;
+  color: #FFFFFF !important;
+}
+html[data-nn-theme="saffron"] .text-primary {
+  color: #9A3412 !important;
+}
+html[data-nn-theme="saffron"] .bg-primary-container {
+  background-color: #FFEDD5 !important;
+}
+html[data-nn-theme="saffron"] .text-on-primary-container {
+  color: #7C2D12 !important;
+}
+html[data-nn-theme="saffron"] .border-primary {
+  border-color: #C2410C !important;
+}
+
+/* Light 1 & 2 seamless tonal surfaces — boundaries & borders merged cleanly into page background */
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-surface,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) [class*="bg-surface/"] {
+  background-color: var(--nn-surface-alt, #E5F1EE) !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-surface-card,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) [class*="bg-surface-card/"],
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) main article,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) main aside {
+  background-color: var(--nn-card-bg, rgba(255, 255, 255, 0.78)) !important;
+  border-color: transparent !important;
+  box-shadow: var(--nn-card-shadow) !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) body header,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) header.sticky,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) body footer,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) aside#officer-sidebar,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) aside#worker-sidebar {
+  background-color: var(--nn-page-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-outline,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) [class*="border-outline"],
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) [class*="border-primary/"],
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-slate-200,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-gray-200,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-zinc-200,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-neutral-200,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border:not(.nn-wall-sticker),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-2:not(.nn-wall-sticker),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) hr,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .divide-y > :not([hidden]) ~ :not([hidden]),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .divide-x > :not([hidden]) ~ :not([hidden]),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) table thead tr,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) table tbody tr,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) table th,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) table td {
+  border-color: transparent !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-primary-container,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-success-container,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-warning-container,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .bg-urgent-container {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-outline-strong,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-slate-300,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .border-gray-300,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-profile-menu-btn,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-profile-dropdown,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-profile-edit-card,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .nn-top-nav-icons a,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .nn-top-nav-icons button,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #home-back-to-intro {
+  border-color: transparent !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) select,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) textarea {
+  background-color: var(--nn-input-bg, rgba(255, 255, 255, 0.92)) !important;
+  color: #0F292E !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 1px 2px rgba(15, 41, 46, 0.05), 0 2px 8px -4px rgba(15, 41, 46, 0.08);
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) input[type="checkbox"],
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) input[type="radio"] {
+  border: 1.5px solid rgba(15, 118, 110, 0.35) !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) input:focus,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) select:focus,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) textarea:focus {
+  border-color: var(--nn-accent) !important;
+  box-shadow: 0 0 0 3px var(--nn-accent-soft) !important;
+  outline: none !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) button[class*="border"]:not(.bg-primary):not(.bg-dark-slate):not(.bg-urgent):not(.bg-success):not(.bg-warning):not(.nn-wall-sticker),
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) a[class*="border"]:not(.bg-primary):not(.bg-dark-slate):not(.nn-dept-glass-card):not(.nn-wall-sticker) {
+  border-color: transparent !important;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) .nn-map-stage {
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-nn-theme="saffron"] .ring-primary {
+  --tw-ring-color: #C2410C !important;
+}
+html[data-nn-theme="saffron"] header button:hover,
+html[data-nn-theme="saffron"] header a:hover {
+  box-shadow: 0 4px 12px -4px rgba(194, 65, 12, 0.28);
+}
+html[data-nn-theme="saffron"] footer a:hover {
+  color: #9A3412 !important;
+}
+html[data-nn-theme="saffron"] .nn-dept-card-banner {
+  background: linear-gradient(135deg, rgba(194, 65, 12, 0.16), rgba(245, 158, 11, 0.22));
+}
+
+/* Accessibility Dock Controls across all themes (A+ Senior, Read Aloud / Speak, Theme & Lang pills) */
+#nn-a11y-dock button,
+#nn-a11y-dock select {
+  color: inherit;
+}
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-a11y-dock > button,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-a11y-dock > select,
+html:not([data-nn-theme="midnight"]):not([data-nn-theme="emerald-night"]) #nn-dock-langs {
+  background-color: var(--nn-card-bg) !important;
+  color: #0F292E !important;
+  border-color: transparent !important;
+}
+body.nn-senior-mode #nn-senior-quick {
+  background-color: var(--nn-accent) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+body.nn-senior-mode #nn-senior-quick .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+/* Light Theme 1 & 2 filled primary/action button readability (WCAG AA >= 4.5:1) */
+.bg-primary,
+.bg-primary .text-on-primary,
+.bg-primary-highlight {
+  background-color: #0F766E !important;
+  color: #FFFFFF !important;
+}
+html[data-nn-theme="saffron"] .bg-primary,
+html[data-nn-theme="saffron"] .bg-primary .text-on-primary,
+html[data-nn-theme="saffron"] .bg-primary-highlight {
+  background-color: #C2410C !important;
+  color: #FFFFFF !important;
+}
+.bg-dark-slate {
+  background-color: #0F292E !important;
+  color: #FFFFFF !important;
+}
+.bg-urgent {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+}
+.bg-success {
+  background-color: #047857 !important;
+  color: #FFFFFF !important;
+}
+.bg-warning {
+  background-color: #B45309 !important;
+  color: #FFFFFF !important;
+}
+.bg-primary *,
+.bg-primary-highlight *,
+.bg-dark-slate *,
+.bg-urgent *,
+.bg-success *,
+.bg-warning * {
+  color: #FFFFFF !important;
+}
+
+/* Unified Dark Theme Rules for BOTH Dark Themes (Midnight Indigo + Emerald Aurora) */
+html[data-nn-theme="midnight"] body,
+html[data-nn-theme="emerald-night"] body,
+html[data-nn-theme="midnight"] main,
+html[data-nn-theme="emerald-night"] main,
+html[data-nn-theme="midnight"] p,
+html[data-nn-theme="emerald-night"] p,
+html[data-nn-theme="midnight"] li,
+html[data-nn-theme="emerald-night"] li,
+html[data-nn-theme="midnight"] dt,
+html[data-nn-theme="emerald-night"] dt,
+html[data-nn-theme="midnight"] dd,
+html[data-nn-theme="emerald-night"] dd,
+html[data-nn-theme="midnight"] span:not(.nn-wall-sticker *):not(.nn-dept-code-pill),
+html[data-nn-theme="emerald-night"] span:not(.nn-wall-sticker *):not(.nn-dept-code-pill),
+html[data-nn-theme="midnight"] a:not(.bg-primary):not(.bg-primary-container):not(.bg-dark-slate):not(.nn-dept-glass-card):not([class*="bg-"]),
+html[data-nn-theme="emerald-night"] a:not(.bg-primary):not(.bg-primary-container):not(.bg-dark-slate):not(.nn-dept-glass-card):not([class*="bg-"]),
+html[data-nn-theme="midnight"] button:not(.bg-primary):not(.bg-dark-slate):not(.bg-urgent):not(.bg-success):not(.bg-emerald-600):not([class*="bg-primary-container"]):not([class*="bg-success-container"]):not([class*="bg-warning-container"]):not([class*="bg-urgent-container"]),
+html[data-nn-theme="emerald-night"] button:not(.bg-primary):not(.bg-dark-slate):not(.bg-urgent):not(.bg-success):not(.bg-emerald-600):not([class*="bg-primary-container"]):not([class*="bg-success-container"]):not([class*="bg-warning-container"]):not([class*="bg-urgent-container"]) {
+  color: var(--nn-text-dark);
+}
+
+html[data-nn-theme="midnight"] .bg-surface,
+html[data-nn-theme="emerald-night"] .bg-surface,
+html[data-nn-theme="midnight"] [class*="bg-surface/"],
+html[data-nn-theme="emerald-night"] [class*="bg-surface/"],
+html[data-nn-theme="midnight"] .bg-white:not(.nn-brand-logo-wrap),
+html[data-nn-theme="emerald-night"] .bg-white:not(.nn-brand-logo-wrap),
+html[data-nn-theme="midnight"] [class*="bg-white/"]:not(:has(.nn-brand-logo-img)),
+html[data-nn-theme="emerald-night"] [class*="bg-white/"]:not(:has(.nn-brand-logo-img)),
+html[data-nn-theme="midnight"] .bg-slate-50,
+html[data-nn-theme="emerald-night"] .bg-slate-50,
+html[data-nn-theme="midnight"] .bg-gray-50,
+html[data-nn-theme="emerald-night"] .bg-gray-50 {
+  background-color: var(--nn-surface-dark) !important;
+  color: var(--nn-text-dark) !important;
+}
+
+/* Keep brand logo badge bright so dark magnifier outlines remain crisp in dark themes */
+html[data-nn-theme="midnight"] .group:has(.nn-brand-logo-img) > span:first-child,
+html[data-nn-theme="emerald-night"] .group:has(.nn-brand-logo-img) > span:first-child {
+  background-color: #F8FAFC !important;
+}
+
+html[data-nn-theme="midnight"] .bg-surface-card,
+html[data-nn-theme="emerald-night"] .bg-surface-card,
+html[data-nn-theme="midnight"] [class*="bg-surface-card/"],
+html[data-nn-theme="emerald-night"] [class*="bg-surface-card/"] {
+  background-color: var(--nn-card-dark) !important;
+  border-color: transparent !important;
+  color: var(--nn-text-dark) !important;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.42) !important;
+}
+
+html[data-nn-theme="midnight"] .bg-surface-variant,
+html[data-nn-theme="emerald-night"] .bg-surface-variant,
+html[data-nn-theme="midnight"] [class*="bg-surface-variant/"],
+html[data-nn-theme="emerald-night"] [class*="bg-surface-variant/"],
+html[data-nn-theme="midnight"] .bg-slate-100,
+html[data-nn-theme="emerald-night"] .bg-slate-100 {
+  background-color: var(--nn-variant-dark) !important;
+  border-color: transparent !important;
+  color: var(--nn-text-dark) !important;
+}
+
+html[data-nn-theme="midnight"] body header,
+html[data-nn-theme="emerald-night"] body header,
+html[data-nn-theme="midnight"] body header.sticky,
+html[data-nn-theme="emerald-night"] body header.sticky,
+html[data-nn-theme="midnight"] body footer,
+html[data-nn-theme="emerald-night"] body footer,
+html[data-nn-theme="midnight"] body aside,
+html[data-nn-theme="emerald-night"] body aside,
+html[data-nn-theme="midnight"] aside#officer-sidebar,
+html[data-nn-theme="emerald-night"] aside#officer-sidebar,
+html[data-nn-theme="midnight"] aside#worker-sidebar,
+html[data-nn-theme="emerald-night"] aside#worker-sidebar {
+  background-color: var(--nn-page-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--nn-text-dark) !important;
+}
+
+html[data-nn-theme="midnight"] footer a,
+html[data-nn-theme="emerald-night"] footer a,
+html[data-nn-theme="midnight"] footer span,
+html[data-nn-theme="emerald-night"] footer span {
+  color: #E2E8F0 !important;
+}
+html[data-nn-theme="midnight"] footer a:hover,
+html[data-nn-theme="emerald-night"] footer a:hover {
+  color: #5EEAD4 !important;
+}
+
+html[data-nn-theme="midnight"] #nn-a11y-dock > button,
+html[data-nn-theme="emerald-night"] #nn-a11y-dock > button,
+html[data-nn-theme="midnight"] #nn-a11y-dock > select,
+html[data-nn-theme="emerald-night"] #nn-a11y-dock > select,
+html[data-nn-theme="midnight"] #nn-dock-langs,
+html[data-nn-theme="emerald-night"] #nn-dock-langs {
+  background-color: var(--nn-variant-dark) !important;
+  color: var(--nn-text-dark) !important;
+  border-color: var(--nn-border-dark) !important;
+}
+
+html[data-nn-theme="midnight"] .lang-btn.bg-surface-card,
+html[data-nn-theme="emerald-night"] .lang-btn.bg-surface-card,
+html[data-nn-theme="midnight"] .voice-lang-btn.bg-surface-card,
+html[data-nn-theme="emerald-night"] .voice-lang-btn.bg-surface-card {
+  background-color: var(--nn-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--nn-accent-bright) !important;
+}
+
+html[data-nn-theme="midnight"] body.nn-senior-mode #nn-senior-quick,
+html[data-nn-theme="emerald-night"] body.nn-senior-mode #nn-senior-quick {
+  background-color: var(--nn-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--nn-accent-bright) !important;
+}
+
+html[data-nn-theme="midnight"] .text-on-surface,
+html[data-nn-theme="emerald-night"] .text-on-surface,
+html[data-nn-theme="midnight"] [class*="text-on-surface/"],
+html[data-nn-theme="emerald-night"] [class*="text-on-surface/"],
+html[data-nn-theme="midnight"] .hover\:text-on-surface:hover,
+html[data-nn-theme="emerald-night"] .hover\:text-on-surface:hover,
+html[data-nn-theme="midnight"] .text-on-surface-card,
+html[data-nn-theme="emerald-night"] .text-on-surface-card,
+html[data-nn-theme="midnight"] .text-slate-950,
+html[data-nn-theme="emerald-night"] .text-slate-950,
+html[data-nn-theme="midnight"] .text-slate-900,
+html[data-nn-theme="emerald-night"] .text-slate-900,
+html[data-nn-theme="midnight"] .text-slate-800,
+html[data-nn-theme="emerald-night"] .text-slate-800,
+html[data-nn-theme="midnight"] .text-slate-700,
+html[data-nn-theme="emerald-night"] .text-slate-700,
+html[data-nn-theme="midnight"] .text-gray-900,
+html[data-nn-theme="emerald-night"] .text-gray-900,
+html[data-nn-theme="midnight"] .text-gray-800,
+html[data-nn-theme="emerald-night"] .text-gray-800,
+html[data-nn-theme="midnight"] .text-gray-700,
+html[data-nn-theme="emerald-night"] .text-gray-700,
+html[data-nn-theme="midnight"] .text-black,
+html[data-nn-theme="emerald-night"] .text-black,
+html[data-nn-theme="midnight"] h1,
+html[data-nn-theme="emerald-night"] h1,
+html[data-nn-theme="midnight"] h2,
+html[data-nn-theme="emerald-night"] h2,
+html[data-nn-theme="midnight"] h3,
+html[data-nn-theme="emerald-night"] h3,
+html[data-nn-theme="midnight"] h4,
+html[data-nn-theme="emerald-night"] h4,
+html[data-nn-theme="midnight"] label,
+html[data-nn-theme="emerald-night"] label,
+html[data-nn-theme="midnight"] th,
+html[data-nn-theme="emerald-night"] th,
+html[data-nn-theme="midnight"] td,
+html[data-nn-theme="emerald-night"] td,
+html[data-nn-theme="midnight"] strong,
+html[data-nn-theme="emerald-night"] strong,
+html[data-nn-theme="midnight"] body.nn-senior-mode .text-on-surface,
+html[data-nn-theme="emerald-night"] body.nn-senior-mode .text-on-surface {
+  color: var(--nn-text-dark) !important;
+}
+
+html[data-nn-theme="midnight"] .text-on-surface-variant,
+html[data-nn-theme="emerald-night"] .text-on-surface-variant,
+html[data-nn-theme="midnight"] [class*="text-on-surface-variant/"],
+html[data-nn-theme="emerald-night"] [class*="text-on-surface-variant/"],
+html[data-nn-theme="midnight"] .text-slate-600,
+html[data-nn-theme="emerald-night"] .text-slate-600,
+html[data-nn-theme="midnight"] .text-slate-500,
+html[data-nn-theme="emerald-night"] .text-slate-500,
+html[data-nn-theme="midnight"] .text-slate-400,
+html[data-nn-theme="emerald-night"] .text-slate-400,
+html[data-nn-theme="midnight"] .text-gray-600,
+html[data-nn-theme="emerald-night"] .text-gray-600,
+html[data-nn-theme="midnight"] .text-gray-500,
+html[data-nn-theme="emerald-night"] .text-gray-500,
+html[data-nn-theme="midnight"] .text-gray-400,
+html[data-nn-theme="emerald-night"] .text-gray-400,
+html[data-nn-theme="midnight"] body.nn-senior-mode .text-on-surface-variant,
+html[data-nn-theme="emerald-night"] body.nn-senior-mode .text-on-surface-variant {
+  color: var(--nn-muted-dark) !important;
+}
+
+html[data-nn-theme="midnight"] .text-primary,
+html[data-nn-theme="emerald-night"] .text-primary,
+html[data-nn-theme="midnight"] .text-teal-700,
+html[data-nn-theme="emerald-night"] .text-teal-700,
+html[data-nn-theme="midnight"] .text-teal-800,
+html[data-nn-theme="emerald-night"] .text-teal-800 {
+  color: var(--nn-accent-bright) !important;
+}
+html[data-nn-theme="midnight"] .text-success,
+html[data-nn-theme="emerald-night"] .text-success,
+html[data-nn-theme="midnight"] .text-emerald-700,
+html[data-nn-theme="emerald-night"] .text-emerald-700,
+html[data-nn-theme="midnight"] .text-emerald-600,
+html[data-nn-theme="emerald-night"] .text-emerald-600 {
+  color: #6EE7B7 !important;
+}
+html[data-nn-theme="midnight"] .text-warning,
+html[data-nn-theme="emerald-night"] .text-warning,
+html[data-nn-theme="midnight"] .text-amber-700,
+html[data-nn-theme="emerald-night"] .text-amber-700,
+html[data-nn-theme="midnight"] .text-amber-600,
+html[data-nn-theme="emerald-night"] .text-amber-600 {
+  color: #FDE68A !important;
+}
+html[data-nn-theme="midnight"] .text-urgent,
+html[data-nn-theme="emerald-night"] .text-urgent,
+html[data-nn-theme="midnight"] .text-red-700,
+html[data-nn-theme="emerald-night"] .text-red-700,
+html[data-nn-theme="midnight"] .text-red-600,
+html[data-nn-theme="emerald-night"] .text-red-600 {
+  color: #FCA5A5 !important;
+}
+html[data-nn-theme="midnight"] .text-indigo-700,
+html[data-nn-theme="emerald-night"] .text-indigo-700,
+html[data-nn-theme="midnight"] .text-blue-700,
+html[data-nn-theme="emerald-night"] .text-blue-700 {
+  color: #93C5FD !important;
+}
+
+html[data-nn-theme="midnight"] .border-outline,
+html[data-nn-theme="emerald-night"] .border-outline,
+html[data-nn-theme="midnight"] .border-outline-strong,
+html[data-nn-theme="emerald-night"] .border-outline-strong,
+html[data-nn-theme="midnight"] [class*="border-outline/"],
+html[data-nn-theme="emerald-night"] [class*="border-outline/"],
+html[data-nn-theme="midnight"] [class*="border-primary/"],
+html[data-nn-theme="emerald-night"] [class*="border-primary/"],
+html[data-nn-theme="midnight"] .border:not(.nn-wall-sticker),
+html[data-nn-theme="emerald-night"] .border:not(.nn-wall-sticker),
+html[data-nn-theme="midnight"] .border-2:not(.nn-wall-sticker),
+html[data-nn-theme="emerald-night"] .border-2:not(.nn-wall-sticker),
+html[data-nn-theme="midnight"] body.nn-senior-mode .border-outline,
+html[data-nn-theme="emerald-night"] body.nn-senior-mode .border-outline {
+  border-color: transparent !important;
+}
+
+html[data-nn-theme="midnight"] .bg-primary-container,
+html[data-nn-theme="emerald-night"] .bg-primary-container,
+html[data-nn-theme="midnight"] [class*="bg-primary-container/"],
+html[data-nn-theme="emerald-night"] [class*="bg-primary-container/"] {
+  background-color: var(--nn-accent-soft) !important;
+  color: #99F6E4 !important;
+}
+html[data-nn-theme="midnight"] .text-on-primary-container,
+html[data-nn-theme="midnight"] .bg-primary-container *:not(.bg-primary) {
+  color: #99F6E4 !important;
+}
+html[data-nn-theme="emerald-night"] .text-on-primary-container,
+html[data-nn-theme="emerald-night"] .bg-primary-container *:not(.bg-primary) {
+  color: #A7F3D0 !important;
+}
+
+html[data-nn-theme="midnight"] .bg-success-container,
+html[data-nn-theme="emerald-night"] .bg-success-container,
+html[data-nn-theme="midnight"] [class*="bg-success-container/"],
+html[data-nn-theme="emerald-night"] [class*="bg-success-container/"] {
+  background-color: rgba(16, 185, 129, 0.24) !important;
+  color: #ECFDF5 !important;
+}
+html[data-nn-theme="midnight"] .text-on-success-container,
+html[data-nn-theme="emerald-night"] .text-on-success-container,
+html[data-nn-theme="midnight"] .bg-success-container *,
+html[data-nn-theme="emerald-night"] .bg-success-container * {
+  color: #A7F3D0 !important;
+}
+
+html[data-nn-theme="midnight"] .bg-warning-container,
+html[data-nn-theme="emerald-night"] .bg-warning-container,
+html[data-nn-theme="midnight"] [class*="bg-warning-container/"],
+html[data-nn-theme="emerald-night"] [class*="bg-warning-container/"] {
+  background-color: rgba(245, 158, 11, 0.26) !important;
+  color: #FEF3C7 !important;
+}
+html[data-nn-theme="midnight"] .text-on-warning-container,
+html[data-nn-theme="emerald-night"] .text-on-warning-container,
+html[data-nn-theme="midnight"] .bg-warning-container *,
+html[data-nn-theme="emerald-night"] .bg-warning-container * {
+  color: #FDE68A !important;
+}
+
+html[data-nn-theme="midnight"] .bg-urgent-container,
+html[data-nn-theme="emerald-night"] .bg-urgent-container,
+html[data-nn-theme="midnight"] [class*="bg-urgent-container/"],
+html[data-nn-theme="emerald-night"] [class*="bg-urgent-container/"] {
+  background-color: rgba(239, 68, 68, 0.26) !important;
+  color: #FEF2F2 !important;
+}
+html[data-nn-theme="midnight"] .text-on-urgent-container,
+html[data-nn-theme="emerald-night"] .text-on-urgent-container,
+html[data-nn-theme="midnight"] .bg-urgent-container *,
+html[data-nn-theme="emerald-night"] .bg-urgent-container * {
+  color: #FECACA !important;
+}
+
+html[data-nn-theme="midnight"] .bg-primary,
+html[data-nn-theme="emerald-night"] .bg-primary,
+html[data-nn-theme="midnight"] .hover\:bg-primary:hover,
+html[data-nn-theme="emerald-night"] .hover\:bg-primary:hover,
+html[data-nn-theme="midnight"] .hover\:bg-primary:hover *,
+html[data-nn-theme="emerald-night"] .hover\:bg-primary:hover *,
+html[data-nn-theme="midnight"] .bg-emerald-600,
+html[data-nn-theme="emerald-night"] .bg-emerald-600 {
+  background-color: var(--nn-accent) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-nn-theme="midnight"] .bg-dark-slate,
+html[data-nn-theme="emerald-night"] .bg-dark-slate {
+  background-color: #164E63 !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--nn-border-dark) !important;
+}
+
+html[data-nn-theme="midnight"] .nn-river-label,
+html[data-nn-theme="emerald-night"] .nn-river-label {
+  fill: #7DD3FC !important;
+}
+
+html[data-nn-theme="midnight"] input::placeholder,
+html[data-nn-theme="emerald-night"] input::placeholder,
+html[data-nn-theme="midnight"] textarea::placeholder,
+html[data-nn-theme="emerald-night"] textarea::placeholder {
+  color: #93B5C6 !important;
+  opacity: 1 !important;
+}
+
+html[data-nn-theme="midnight"] input,
+html[data-nn-theme="emerald-night"] input,
+html[data-nn-theme="midnight"] select,
+html[data-nn-theme="emerald-night"] select,
+html[data-nn-theme="midnight"] textarea,
+html[data-nn-theme="emerald-night"] textarea {
+  background-color: #061018 !important;
+  color: var(--nn-text-dark) !important;
+  border-color: var(--nn-border-dark) !important;
+}
+
+html[data-nn-theme="emerald-night"] input,
+html[data-nn-theme="emerald-night"] select,
+html[data-nn-theme="emerald-night"] textarea {
+  background-color: #061812 !important;
+}
+
+html[data-nn-theme="midnight"] option,
+html[data-nn-theme="emerald-night"] option {
+  background-color: #0B1B27;
+  color: #ECF7FA;
+}
+
+html[data-nn-theme="midnight"] table thead tr,
+html[data-nn-theme="emerald-night"] table thead tr,
+html[data-nn-theme="midnight"] tbody tr,
+html[data-nn-theme="emerald-night"] tbody tr {
+  border-color: transparent !important;
+}
+
+/* Override content-visibility inside Stitch pages to prevent clipping sticky/dropdown widgets */
+main > section,
+main > article {
+  content-visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   NewNivaran Real 2D/3D Layered Nanded District Map (16 Talukas + Wards)
+   ============================================================================ */
+.nn-map-stage {
+  perspective: 1180px;
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: radial-gradient(circle at 50% 35%, rgba(14, 165, 233, 0.08), rgba(10, 143, 131, 0.03) 65%, transparent);
+  min-height: 360px;
+  position: relative;
+}
+
+.nn-map-plane {
+  transform-style: preserve-3d;
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+  transform: rotateX(0deg) rotateZ(0deg) scale(1);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nn-map-stage.nn-map-3d .nn-map-plane {
+  transform: rotateX(var(--nn-tilt-x, 42deg)) rotateZ(var(--nn-rot-z, -6deg)) scale(0.92);
+  filter: drop-shadow(0 28px 26px rgba(15, 41, 46, 0.24));
+}
+
+.nn-taluka-group {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, filter 320ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.nn-taluka-group:hover {
+  filter: brightness(1.08) drop-shadow(0 8px 14px rgba(10, 143, 131, 0.32));
+}
+
+.nn-taluka-group.nn-taluka-selected {
+  transform: translate(var(--nn-sep-x, 0px), var(--nn-sep-y, -16px)) scale(1.07);
+  filter: drop-shadow(0 18px 24px rgba(10, 143, 131, 0.48));
+}
+
+.nn-map-has-selection .nn-taluka-group:not(.nn-taluka-selected) {
+  opacity: 0.72;
+}
+
+.nn-map-exploded .nn-taluka-group {
+  transform: translate(var(--nn-exp-x, 0px), var(--nn-exp-y, 0px));
+}
+
+.nn-map-exploded .nn-taluka-group.nn-taluka-selected {
+  transform: translate(var(--nn-exp-x, 0px), calc(var(--nn-exp-y, 0px) - 18px)) scale(1.09);
+}
+
+.nn-taluka-extrude {
+  opacity: 0;
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-map-3d .nn-taluka-extrude,
+.nn-taluka-selected .nn-taluka-extrude {
+  opacity: 0.55;
+}
+
+.nn-base-shadow {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.nn-map-3d .nn-base-shadow {
+  opacity: 0.38;
+}
+
+@keyframes nnRiverFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+.nn-river-flow {
+  stroke-dasharray: 10 8;
+  animation: nnRiverFlow 2.6s linear infinite;
+}
+
+@keyframes nnBeaconPulse {
+  0% { r: 8; opacity: 0.85; }
+  100% { r: 28; opacity: 0; }
+}
+
+.nn-beacon-ring {
+  animation: nnBeaconPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.nn-map-label {
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+  fill: #0F292E;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.nn-neighbor-label {
+  font-family: "Inter", sans-serif;
+  fill: #526B70;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.nn-layer-pill {
+  transition: all 160ms ease;
+}
+
+html[data-nn-theme="midnight"] .nn-map-stage,
+html[data-nn-theme="emerald-night"] .nn-map-stage {
+  background: radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.12), rgba(2, 12, 24, 0.5) 75%);
+}
+
+html[data-nn-theme="midnight"] .nn-map-label,
+html[data-nn-theme="emerald-night"] .nn-map-label {
+  fill: #F8FAFC !important;
+  stroke: rgba(6, 16, 24, 0.94) !important;
+}
+
+html[data-nn-theme="midnight"] .nn-neighbor-label,
+html[data-nn-theme="emerald-night"] .nn-neighbor-label {
+  fill: #CBD5E1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nn-map-plane,
+  .nn-taluka-group,
+  .nn-river-flow,
+  .nn-beacon-ring,
+  .nn-dept-marquee-track {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nn-dept-marquee-viewport {
+    overflow-x: auto !important;
+  }
+}
+
+/* Home Page: Glassmorphism Department Directory & Slow Infinite Round Scroll */
+@keyframes nnDeptRoundScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nn-dept-marquee-viewport {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: visible;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+
+.nn-dept-marquee-viewport.nn-manual-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.nn-dept-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.15rem;
+  width: max-content;
+  padding: 0.6rem 0.4rem 1.15rem;
+  animation: nnDeptRoundScroll 90s linear infinite;
+  will-change: transform;
+}
+
+.nn-dept-marquee-viewport:hover .nn-dept-marquee-track,
+.nn-dept-marquee-viewport:focus-within .nn-dept-marquee-track,
+.nn-dept-marquee-viewport.nn-marquee-paused .nn-dept-marquee-track {
+  animation-play-state: paused;
+}
+
+.nn-dept-marquee-viewport.nn-manual-scroll .nn-dept-marquee-track {
+  animation: none;
+}
+
+.nn-dept-glass-card {
+  position: relative;
+  flex: 0 0 264px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  text-decoration: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.68) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid transparent;
+  box-shadow: 0 10px 26px -14px rgba(15, 41, 46, 0.16);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+
+@media (min-width: 640px) {
+  .nn-dept-glass-card {
+    flex: 0 0 280px;
+  }
+}
+
+.nn-dept-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.35) 0%, transparent 42%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nn-dept-glass-card:hover,
+.nn-dept-glass-card:focus-visible {
+  transform: translateY(-6px) scale(1.018);
+  border-color: var(--nn-accent, #0A8F83);
+  box-shadow: 0 20px 36px -14px rgba(10, 143, 131, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  outline: none;
+}
+
+.nn-dept-card-banner {
+  position: relative;
+  height: 9.25rem;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(10, 143, 131, 0.16), rgba(56, 189, 248, 0.18));
+}
+
+.nn-dept-card-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-dept-glass-card:hover .nn-dept-card-banner img {
+  transform: scale(1.06);
+}
+
+.nn-dept-code-pill {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: rgba(15, 41, 46, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.nn-dept-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.62rem 0.9rem;
+  border-radius: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #0D2E4E 0%, var(--nn-accent, #0A8F83) 100%);
+  box-shadow: 0 6px 14px -6px rgba(13, 46, 78, 0.45);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.nn-dept-glass-card:hover .nn-dept-cta-btn {
+  filter: brightness(1.08);
+}
+
+html[data-nn-theme="midnight"] .nn-dept-glass-card,
+html[data-nn-theme="emerald-night"] .nn-dept-glass-card {
+  background: linear-gradient(155deg, rgba(16, 34, 52, 0.76) 0%, rgba(10, 22, 36, 0.62) 100%);
+  border: 1px solid transparent;
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+html[data-nn-theme="midnight"] .nn-dept-glass-card:hover,
+html[data-nn-theme="emerald-night"] .nn-dept-glass-card:hover {
+  border-color: rgba(94, 234, 212, 0.68);
+  box-shadow: 0 22px 42px -14px rgba(20, 184, 166, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html[data-nn-theme="saffron"] .nn-dept-cta-btn {
+  background: linear-gradient(135deg, #7C2D12 0%, #C2410C 100%);
+}
+
+/* Global NIVA Animated Assistant: Tucked Cleanly Inside Container Corner Across All Devices */
+#nn-niva-dock {
+  position: fixed;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 22px);
+  top: auto;
+  transform: none;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nn-niva-icon-btn {
+  position: relative;
+  width: clamp(54px, 4.8vw, 66px);
+  height: clamp(54px, 4.8vw, 66px);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  background: radial-gradient(circle at 50% 25%, #fff7e6, #ebd4aa);
+  border: 3px solid #8D2B27;
+  box-shadow: 0 12px 28px -8px rgba(15, 41, 46, 0.36), 0 0 0 3px rgba(212, 160, 72, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.nn-niva-icon-btn:hover,
+.nn-niva-icon-btn:focus-visible {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 16px 34px -8px rgba(141, 43, 39, 0.42), 0 0 0 4px rgba(10, 143, 131, 0.45);
+  outline: none;
+}
+
+.nn-niva-live-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #10B981;
+  border: 2px solid #ffffff;
+}
+
+.nn-niva-drawer {
+  position: fixed;
+  right: clamp(10px, 2vw, 24px);
+  bottom: clamp(76px, 9vh, 96px);
+  top: auto;
+  transform: none;
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 115px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(243, 250, 248, 0.92));
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(10, 143, 131, 0.35);
+  box-shadow: 0 24px 48px -12px rgba(15, 41, 46, 0.34);
+  color: #0F292E;
+}
+
+@media (max-width: 639px) {
+  #nn-niva-dock {
+    right: 8px;
+  }
+  .nn-niva-icon-btn {
+    width: 56px;
+    height: 56px;
+  }
+  .nn-niva-drawer {
+    right: 8px;
+    width: calc(100vw - 16px);
+    max-height: 78vh;
+  }
+}
+
+.nn-niva-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(10, 143, 131, 0.18);
+  background: rgba(10, 143, 131, 0.08);
+}
+
+.nn-niva-head-stage {
+  width: 50px;
+  height: 54px;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #fff5e1, #ebd5ae);
+  border: 1.5px solid #D4A048;
+}
+
+.nn-niva-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid rgba(10, 143, 131, 0.12);
+}
+
+.nn-niva-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.45rem;
+  border-radius: 0.65rem;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(10, 143, 131, 0.28);
+  background: rgba(10, 143, 131, 0.08);
+  color: #0F766E;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.nn-niva-mode-btn.nn-niva-mode-active,
+.nn-niva-mode-btn:hover {
+  background: #0F766E;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.nn-niva-chips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid rgba(10, 143, 131, 0.12);
+  scrollbar-width: none;
+}
+
+.nn-niva-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.nn-niva-chip {
+  flex: 0 0 auto;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(10, 143, 131, 0.1);
+  color: #0F766E;
+  border: 1px solid rgba(10, 143, 131, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nn-niva-chip:hover {
+  background: #0F766E;
+  color: #ffffff;
+}
+
+.nn-niva-feed {
+  flex: 1;
+  min-height: 170px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.nn-niva-bot-msg {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 41, 46, 0.14);
+  color: #0F292E;
+}
+
+.nn-niva-composer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid rgba(10, 143, 131, 0.18);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Golden "Jago Nagrik Jago" Die-Cut Scalloped Vinyl Sticker (No Rectangle Box) */
+.nn-jago-starburst {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.nn-sticker-svg {
+  position: absolute;
+  inset: -10px -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 20px);
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.28)) drop-shadow(0 3px 6px rgba(245, 158, 11, 0.35));
+}
+
+html[data-nn-theme="midnight"] .nn-niva-drawer,
+html[data-nn-theme="emerald-night"] .nn-niva-drawer {
+  background: linear-gradient(160deg, rgba(14, 31, 48, 0.94), rgba(9, 21, 34, 0.92));
+  border-color: rgba(94, 234, 212, 0.35);
+  color: #ECFDF5;
+}
+
+html[data-nn-theme="midnight"] .nn-niva-bot-msg,
+html[data-nn-theme="emerald-night"] .nn-niva-bot-msg {
+  background: rgba(20, 40, 60, 0.92);
+  border-color: rgba(94, 234, 212, 0.25);
+  color: #F0F9FC;
+}
+
+html[data-nn-theme="midnight"] .nn-niva-composer,
+html[data-nn-theme="emerald-night"] .nn-niva-composer {
+  background: rgba(11, 25, 38, 0.85);
+}
+
+html[data-nn-theme="midnight"] .nn-niva-chip,
+html[data-nn-theme="emerald-night"] .nn-niva-chip,
+html[data-nn-theme="midnight"] .nn-niva-mode-btn:not(.nn-niva-mode-active),
+html[data-nn-theme="emerald-night"] .nn-niva-mode-btn:not(.nn-niva-mode-active) {
+  background: rgba(94, 234, 212, 0.14);
+  color: #5EEAD4;
+  border-color: rgba(94, 234, 212, 0.32);
+}
+
+
+/* ============================================================================
+ * Morphing Animated SVG Icons, Back-Arrow Launch, Home Door-Open & Button FX
+ * ============================================================================ */
+
+button,
+a[class*="rounded"],
+.lang-btn,
+.nn-niva-mode-btn,
+.nn-niva-chip,
+.nn-dept-card,
+[role="button"] {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease,
+              background-color 180ms ease,
+              border-color 180ms ease,
+              color 160ms ease;
+}
+
+button:not(:disabled):hover,
+a[class*="rounded"]:hover,
+.lang-btn:hover,
+.nn-niva-mode-btn:hover,
+.nn-niva-chip:hover {
+  transform: translateY(-1.5px);
+}
+
+button:not(:disabled):active,
+a[class*="rounded"]:active,
+.lang-btn:active,
+.nn-niva-mode-btn:active,
+.nn-niva-chip:active {
+  transform: translateY(0px) scale(0.96);
+}
+
+.nn-fx-btn {
+  position: relative;
+}
+
+.nn-fx-btn:not(.nn-has-fly-icon) {
+  overflow: hidden;
+}
+
+.nn-has-fly-icon {
+  overflow: visible !important;
+}
+
+/* Satin light sheen across action buttons on hover */
+.nn-fx-btn.nn-fx-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-fx-btn.nn-fx-sheen:hover::after {
+  transform: translateX(125%);
+}
+
+/* Radial tactile click ripple */
+.nn-click-ripple {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(13, 148, 136, 0.25) 65%, transparent 100%);
+  transform: scale(0);
+  animation: nnRippleExpand 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 3;
+}
+
+@keyframes nnRippleExpand {
+  0% { transform: scale(0); opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Morphing inline SVG host inside buttons/links */
+.nn-morph-host {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  line-height: 1;
+  vertical-align: middle;
+  flex-shrink: 0;
+  font-family: inherit !important;
+  overflow: visible !important;
+}
+
+.nn-anim-svg {
+  width: 1.15em;
+  height: 1.15em;
+  overflow: visible;
+  display: block;
+}
+
+/* 1. Back Button: Arrow shoots OUT to the left on click */
+.nn-svg-back .nn-arrow-fly {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nn-svg-back .nn-arrow-streak {
+  opacity: 0;
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+}
+button:hover .nn-svg-back .nn-arrow-fly,
+a:hover .nn-svg-back .nn-arrow-fly {
+  transform: translateX(-3px);
+}
+.is-firing .nn-svg-back .nn-arrow-fly {
+  animation: nnBackArrowShootOut 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.is-firing .nn-svg-back .nn-arrow-streak {
+  animation: nnBackStreakFlash 300ms ease-out forwards;
+}
+@keyframes nnBackArrowShootOut {
+  0% { transform: translateX(0); opacity: 1; }
+  55% { transform: translateX(-22px) scale(1.06); opacity: 0.95; }
+  100% { transform: translateX(-30px) scale(0.88); opacity: 0; }
+}
+@keyframes nnBackStreakFlash {
+  0% { opacity: 0.95; stroke-dashoffset: 10; }
+  60% { opacity: 0.9; stroke-dashoffset: 0; transform: translateX(-8px); }
+  100% { opacity: 0; stroke-dashoffset: -8; transform: translateX(-16px); }
+}
+
+/* 2. Home Button: Articulated door swings open inside home icon + warm glow */
+.nn-svg-home .nn-door-leaf {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nn-svg-home .nn-door-glow {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.nn-svg-home .nn-home-roof {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .nn-svg-home .nn-door-leaf,
+button:hover .nn-svg-home .nn-door-leaf {
+  transform: perspective(40px) rotateY(-46deg) scaleX(0.76);
+}
+a:hover .nn-svg-home .nn-door-glow,
+button:hover .nn-svg-home .nn-door-glow {
+  opacity: 0.85;
+}
+a:hover .nn-svg-home .nn-home-roof,
+button:hover .nn-svg-home .nn-home-roof {
+  transform: translateY(-1px);
+}
+.is-firing .nn-svg-home .nn-door-leaf {
+  animation: nnDoorSwingOpen 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.is-firing .nn-svg-home .nn-door-glow {
+  animation: nnDoorGlowBurst 340ms ease-out forwards;
+}
+.is-firing .nn-svg-home .nn-home-roof {
+  animation: nnHomeRoofPop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nnDoorSwingOpen {
+  0% { transform: perspective(44px) rotateY(0deg) scaleX(1); }
+  70% { transform: perspective(44px) rotateY(-78deg) scaleX(0.28); }
+  100% { transform: perspective(44px) rotateY(-72deg) scaleX(0.32); }
+}
+@keyframes nnDoorGlowBurst {
+  0% { opacity: 0.1; }
+  60% { opacity: 1; }
+  100% { opacity: 0.95; }
+}
+@keyframes nnHomeRoofPop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.4px) scale(1.06); }
+}
+
+/* 3. Forward Arrow & Send Plane Launch Out Right */
+.nn-svg-fwd .nn-fwd-fly,
+.nn-svg-send .nn-send-plane {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .nn-svg-fwd .nn-fwd-fly,
+button:hover .nn-svg-fwd .nn-fwd-fly {
+  transform: translateX(3px);
+}
+.is-firing .nn-svg-fwd .nn-fwd-fly {
+  animation: nnFwdShootOut 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.is-firing .nn-svg-send .nn-send-plane {
+  animation: nnSendTakeoff 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+a:hover .nn-svg-send .nn-send-plane,
+button:hover .nn-svg-send .nn-send-plane {
+  transform: translate(2.2px, -2.2px) rotate(-6deg);
+}
+@keyframes nnFwdShootOut {
+  0% { transform: translateX(0); opacity: 1; }
+  60% { transform: translateX(22px) scale(1.06); opacity: 0.92; }
+  100% { transform: translateX(28px) scale(0.9); opacity: 0; }
+}
+@keyframes nnSendTakeoff {
+  0% { transform: translate(0, 0); opacity: 1; }
+  60% { transform: translate(16px, -14px) scale(0.96); opacity: 0.9; }
+  100% { transform: translate(24px, -22px) scale(0.75); opacity: 0; }
+}
+
+/* 4. Magnifying Search / Track Icon Moving Small Orbit + Pulse */
+.nn-svg-search .nn-mini-lens {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nnMiniMagDrift 3.2s ease-in-out infinite;
+}
+button:hover .nn-svg-search .nn-mini-lens,
+a:hover .nn-svg-search .nn-mini-lens {
+  animation: nnMiniMagSweep 0.75s ease-in-out infinite alternate;
+}
+.is-firing .nn-svg-search .nn-mini-lens {
+  animation: nnMiniMagZoom 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nnMiniMagDrift {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(1.4px, -1.4px) rotate(5deg); }
+}
+@keyframes nnMiniMagSweep {
+  0% { transform: translate(-1.8px, -1px) rotate(-7deg); }
+  100% { transform: translate(1.8px, 1px) rotate(8deg); }
+}
+@keyframes nnMiniMagZoom {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24) rotate(-12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 5. Mic, Camera, Add, Replay, Shield, Person, Sound Animations */
+.nn-svg-mic .nn-mic-wave {
+  opacity: 0.3;
+  transform-origin: center;
+  transition: opacity 180ms ease;
+}
+button:hover .nn-svg-mic .nn-mic-wave,
+a:hover .nn-svg-mic .nn-mic-wave,
+.is-firing .nn-svg-mic .nn-mic-wave {
+  animation: nnMicWavePulse 0.85s ease-in-out infinite alternate;
+}
+@keyframes nnMicWavePulse {
+  0% { opacity: 0.25; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+.nn-svg-cam .nn-cam-flash { opacity: 0; transform-origin: center; }
+button:hover .nn-svg-cam .nn-cam-lens,
+a:hover .nn-svg-cam .nn-cam-lens {
+  transform: scale(1.14);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms ease;
+}
+.is-firing .nn-svg-cam .nn-cam-flash {
+  animation: nnCamShutterFlash 320ms ease-out;
+}
+@keyframes nnCamShutterFlash {
+  0% { opacity: 1; transform: scale(0.6); }
+  50% { opacity: 0.95; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+.nn-svg-add .nn-plus-arm {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:hover .nn-svg-add .nn-plus-arm,
+a:hover .nn-svg-add .nn-plus-arm {
+  transform: rotate(90deg) scale(1.08);
+}
+.is-firing .nn-svg-add .nn-plus-arm {
+  transform: rotate(180deg) scale(1.18);
+}
+
+.nn-svg-replay .nn-replay-arc {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:hover .nn-svg-replay .nn-replay-arc {
+  transform: rotate(-45deg);
+}
+.is-firing .nn-svg-replay .nn-replay-arc {
+  animation: nnReplaySpin 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nnReplaySpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+.nn-svg-shield .nn-shield-check {
+  transition: transform 200ms ease;
+}
+button:hover .nn-svg-shield .nn-shield-check,
+a:hover .nn-svg-shield .nn-shield-check {
+  transform: scale(1.12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nn-svg-person .nn-person-head {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:hover .nn-svg-person .nn-person-head,
+a:hover .nn-svg-person .nn-person-head {
+  transform: translateY(-1.5px);
+}
+
+.nn-svg-vol .nn-vol-arc {
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+button:hover .nn-svg-vol .nn-vol-arc,
+.is-firing .nn-svg-vol .nn-vol-arc {
+  animation: nnMicWavePulse 0.7s ease-in-out infinite alternate;
+}
+
+/* Smooth hover lift & entrance for illustrated cards and animated magnifying widgets */
+.nn-illustrated-empty {
+  animation: nnEmptyFloatIn 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nnEmptyFloatIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ============================================================================
+ * Borderless Animated NIVA Showcase + Big Prominent Wall-Decor Sticker Tagline
+ * ============================================================================ */
+
+.nn-niva-portrait-frame {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.4rem 0.65rem;
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-niva-portrait-frame:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: none !important;
+}
+
+.nn-portrait-nameplate {
+  margin-top: 0.35rem;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7C2D12;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
+}
+
+html[data-nn-theme="midnight"] .nn-niva-portrait-frame,
+html[data-nn-theme="emerald-night"] .nn-niva-portrait-frame {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-nn-theme="midnight"] .nn-portrait-nameplate,
+html[data-nn-theme="emerald-night"] .nn-portrait-nameplate {
+  background: rgba(15, 34, 52, 0.92);
+  border-color: rgba(94, 234, 212, 0.42);
+  color: #5EEAD4;
+}
+
+/* Die-Cut Vinyl Sticker (Big, Prominent, Non-Interactive Display Badge) */
+.nn-wall-sticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(390px, calc(100vw - 2.5rem));
+  max-width: calc(100vw - 2rem);
+  min-height: 138px;
+  padding: 0.9rem 1.75rem;
+  overflow: visible;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: default !important;
+  transform: rotate(-2deg);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.nn-wall-sticker-sub {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #9A3412;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+/* Unified Top-Right Profile Avatar Dropdown & Edit Profile Modal */
+body.nn-has-profile-menu #nn-a11y-dock {
+  display: none !important;
+}
+
+#nn-profile-menu-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 70;
+}
+
+#nn-profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(320px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  border-radius: 1.15rem;
+  z-index: 95;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.34);
+}
+
+html[data-nn-theme="midnight"] #nn-profile-dropdown,
+html[data-nn-theme="emerald-night"] #nn-profile-dropdown,
+html[data-nn-theme="midnight"] #nn-profile-edit-card,
+html[data-nn-theme="emerald-night"] #nn-profile-edit-card,
+html[data-nn-theme="midnight"] .nn-glass-profile-card,
+html[data-nn-theme="emerald-night"] .nn-glass-profile-card {
+  background: linear-gradient(155deg, rgba(16, 34, 52, 0.86) 0%, rgba(10, 23, 38, 0.76) 100%) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.55) !important;
+  color: #F8FAFC !important;
+}
+.nn-glass-profile-card {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.66) 100%) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 12px 32px -14px rgba(15, 41, 46, 0.14) !important;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+.nn-glass-profile-card:hover {
+  box-shadow: 0 18px 40px -14px rgba(10, 143, 131, 0.18) !important;
+}
+html[data-nn-theme="midnight"] .nn-map-stage,
+html[data-nn-theme="emerald-night"] .nn-map-stage {
+  border: none !important;
+}
+html[data-nn-theme="midnight"] hr,
+html[data-nn-theme="emerald-night"] hr,
+html[data-nn-theme="midnight"] .divide-y > :not([hidden]) ~ :not([hidden]),
+html[data-nn-theme="emerald-night"] .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: transparent !important;
+}
+/* Ensure focus ring glows cleanly in dark themes too */
+html[data-nn-theme="midnight"] input:focus,
+html[data-nn-theme="emerald-night"] input:focus,
+html[data-nn-theme="midnight"] select:focus,
+html[data-nn-theme="emerald-night"] select:focus,
+html[data-nn-theme="midnight"] textarea:focus,
+html[data-nn-theme="emerald-night"] textarea:focus {
+  border-color: var(--nn-accent-bright) !important;
+  box-shadow: 0 0 0 3px var(--nn-accent-soft) !important;
+  outline: none !important;
+}
+
+
+/* ============================================================================
+ * Larger Prominent Top Nav Buttons, Larger Animated Icons & Motion Everywhere
+ * ============================================================================ */
+
+/* Enlarge all morphing button icons clearly */
+.nn-morph-host,
+.nn-anim-svg {
+  width: 1.36em !important;
+  height: 1.36em !important;
+}
+
+/* Top bar Back, Home & Nav Buttons: bigger, bolder click targets with merged seamless edges */
+.nn-top-nav-icons a,
+.nn-top-nav-icons button,
+#home-back-to-intro {
+  min-width: 3rem !important;
+  min-height: 3rem !important;
+  padding: 0.62rem !important;
+  border-radius: 0.9rem !important;
+  border-width: 1px !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+}
+
+.nn-top-nav-icons .nn-morph-host,
+#home-back-to-intro .nn-morph-host {
+  font-size: 24px !important;
+  width: 1.4em !important;
+  height: 1.4em !important;
+}
+
+header.sticky {
+  z-index: 50 !important;
+}
+
+header > div {
+  height: auto !important;
+  min-height: 3.75rem;
+}
+
+/* Lock ALL buttons & links on/near Header & A11y Dock in fixed position so nothing shifts on hover/click */
+header button,
+header button:hover,
+header button:active,
+header a,
+header a:hover,
+header a:active,
+header .lang-btn,
+header .lang-btn:hover,
+header .lang-btn:active,
+.nn-top-nav-icons button,
+.nn-top-nav-icons a,
+#nn-a11y-dock button,
+#nn-a11y-dock button:hover,
+#nn-a11y-dock button:active,
+#nn-a11y-dock select {
+  transform: none !important;
+}
+
+header button:hover,
+header a:hover,
+#nn-a11y-dock button:hover {
+  box-shadow: 0 4px 12px -4px rgba(10, 143, 131, 0.28);
+}
+
+header nav a,
+header nav button,
+#home-auth-btn {
+  min-height: 2.75rem;
+  padding: 0.56rem 1.08rem !important;
+  font-size: 0.94rem !important;
+  gap: 0.45rem !important;
+  white-space: nowrap;
+}
+
+header .lang-btn,
+header [data-lang] {
+  padding: 0.34rem 0.68rem !important;
+  font-size: 0.81rem !important;
+}
+
+/* Cool Modern Devanagari Typography for Marathi (mr) & Hindi (hi) */
+html[lang="mr"] body,
+html[lang="hi"] body,
+html[lang="mr"] button,
+html[lang="mr"] a,
+html[lang="mr"] input,
+html[lang="mr"] select,
+html[lang="mr"] p,
+html[lang="mr"] span,
+html[lang="hi"] button,
+html[lang="hi"] a,
+html[lang="hi"] p {
+  font-family: "Poppins", "Noto Sans Devanagari", "Inter", sans-serif !important;
+  letter-spacing: 0.004em !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="mr"] h1,
+html[lang="mr"] h2,
+html[lang="mr"] h3,
+html[lang="mr"] .font-display,
+html[lang="mr"] .font-headline,
+html[lang="mr"] .font-title,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .font-display,
+html[lang="hi"] .font-headline,
+html[lang="hi"] .font-title {
+  font-family: "Baloo 2", "Poppins", "Noto Sans Devanagari", sans-serif !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.32 !important;
+  font-weight: 700;
+}
+
+html[lang="mr"] p,
+html[lang="hi"] p {
+  line-height: 1.62 !important;
+}
+
+/* Brand image icon gently floats and springs on hover */
+.nn-brand-logo-img {
+  animation: nnBrandFloat 4.2s ease-in-out infinite;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .nn-brand-logo-img,
+div:hover > .nn-brand-logo-img {
+  transform: scale(1.12) rotate(-4deg);
+}
+@keyframes nnBrandFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Stronger Back Arrow exit distance across bigger top buttons */
+@keyframes nnBackArrowShootOut {
+  0% { transform: translateX(0); opacity: 1; }
+  55% { transform: translateX(-28px) scale(1.12); opacity: 0.98; }
+  100% { transform: translateX(-40px) scale(0.88); opacity: 0; }
+}
+
+/* Interactive motion everywhere across cards, badges, menus & lock/chevrons/gear */
+main article,
+.dept-card,
+.nn-dept-glass-card {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 260ms ease,
+              border-color 220ms ease !important;
+}
+main article:hover,
+.dept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(10, 143, 131, 0.24), 0 6px 14px -6px rgba(15, 23, 42, 0.14);
+}
+main article:hover .nn-morph-host,
+.dept-card:hover .nn-morph-host {
+  transform: scale(1.12);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nn-svg-spin-hover { transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
+button:hover .nn-svg-spin-hover,
+a:hover .nn-svg-spin-hover { transform: rotate(45deg) scale(1.08); }
+.is-firing .nn-svg-spin-hover { transform: rotate(180deg) scale(1.15); }
+
+.nn-svg-lock .nn-lock-shackle { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+article:hover .nn-svg-lock .nn-lock-shackle,
+button:hover .nn-svg-lock .nn-lock-shackle { transform: translateY(-2.2px); }
+
+.nn-svg-menu line { transition: transform 220ms ease; }
+button:hover .nn-svg-menu line:nth-child(1) { transform: translateX(3px); }
+button:hover .nn-svg-menu line:nth-child(3) { transform: translateX(-3px); }
+
+.nn-svg-chat { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+button:hover .nn-svg-chat,
+a:hover .nn-svg-chat { transform: scale(1.14) rotate(-5deg); }
+
+/* ============================================================================
+ * Global Seamless Merged Boundaries Across Every Page (All 4 Themes)
+ * ============================================================================ */
+body header,
+body footer,
+body aside,
+body main section,
+body main article,
+body .border,
+body .border-2,
+body .border-b,
+body .border-t,
+body .border-l,
+body .border-r,
+body .border-x,
+body .border-y,
+body [class*="border-outline"],
+body [class*="border-primary"],
+body [class*="border-urgent"],
+body [class*="border-warning"],
+body [class*="border-success"],
+body [class*="border-slate-"],
+body [class*="border-gray-"],
+body [class*="border-zinc-"],
+body [class*="border-neutral-"],
+body [class*="border-teal-"],
+body [class*="border-emerald-"],
+body [class*="border-amber-"],
+body [class*="border-red-"],
+body [class*="border-sky-"],
+body [class*="border-indigo-"],
+body [class*="border-blue-"],
+body [class*="border-white/"],
+body .nn-niva-drawer,
+body .nn-niva-drawer-head,
+body .nn-niva-mode-bar,
+body .nn-niva-mode-btn,
+body .nn-niva-chips,
+body .nn-niva-chip,
+body .nn-niva-bot-msg,
+body .nn-niva-composer,
+body .nn-portrait-nameplate,
+body hr,
+body table,
+body table tr,
+body table th,
+body table td {
+  border-color: transparent !important;
+}
+
+/* Preserve clean accessible indicators for checkboxes, radios, and active keyboard/input focus */
+body input[type="checkbox"],
+body input[type="radio"] {
+  border-color: rgba(15, 118, 110, 0.36) !important;
+}
+html[data-nn-theme="midnight"] body input[type="checkbox"],
+html[data-nn-theme="emerald-night"] body input[type="checkbox"],
+html[data-nn-theme="midnight"] body input[type="radio"],
+html[data-nn-theme="emerald-night"] body input[type="radio"] {
+  border-color: rgba(94, 234, 212, 0.42) !important;
+}
+body input:not([type="checkbox"]):not([type="radio"]):focus,
+body select:focus,
+body textarea:focus {
+  border-color: var(--nn-accent) !important;
+}
+html[data-nn-theme="midnight"] body input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-nn-theme="emerald-night"] body input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-nn-theme="midnight"] body select:focus,
+html[data-nn-theme="emerald-night"] body select:focus,
+html[data-nn-theme="midnight"] body textarea:focus,
+html[data-nn-theme="emerald-night"] body textarea:focus {
+  border-color: var(--nn-accent-bright) !important;
+}
+body .nn-niva-icon-btn {
+  border-color: #8D2B27 !important;
+}
+body .nn-niva-live-dot {
+  border-color: #FFFFFF !important;
+}

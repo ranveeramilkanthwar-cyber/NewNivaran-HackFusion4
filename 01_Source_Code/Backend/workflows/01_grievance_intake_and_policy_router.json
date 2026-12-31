@@ -1,0 +1,43 @@
+{
+  "name": "01 - NewNivaran Multilingual Intake & Master Policy Gate Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "newnivaran-intake-policy",
+        "responseMode": "responseNode"
+      },
+      "id": "nn-wf01-trigger",
+      "name": "Intake Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst route = (b.sensitive || b.identity_hiding || Number(b.ai_confidence || 0) < 0.78) ? 'HUMAN_QUEUE' : 'AUTO_ROUTE';\nreturn [{ json: { ...b, route, policy_source: 'grievance_category_master.csv', timestamp: new Date().toISOString() } }];"
+      },
+      "id": "nn-wf01-policy",
+      "name": "Deterministic Master Policy Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 260]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "nn-wf01-resp",
+      "name": "Respond Route Decision",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [740, 260]
+    }
+  ],
+  "connections": {
+    "Intake Webhook Trigger": { "main": [[{ "node": "Deterministic Master Policy Gate", "type": "main", "index": 0 }]] },
+    "Deterministic Master Policy Gate": { "main": [[{ "node": "Respond Route Decision", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

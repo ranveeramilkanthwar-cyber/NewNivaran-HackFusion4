@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Live Ticket Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatOrb1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(28px, -18px) scale(1.06); } }
+    @keyframes floatOrb2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-24px, 22px) scale(0.95); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-orb-1 { animation: floatOrb1 16s ease-in-out infinite; }
+    .animate-orb-2 { animation: floatOrb2 20s ease-in-out infinite; }
+    .animate-enter { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orb-1, .animate-orb-2, .animate-enter { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <style>/* NewNivaran Glassmorphism & Interactive Motion Theme */
+:root {
+  --nn-accent: #0D968A;
+  --nn-accent-soft: #E8F6F4;
+  --nn-glass-alpha: 0.78;
+  --nn-glass-blur: 18px;
+  --nn-btn-radius: 0.75rem;
+}
+
+/* Frosted Glass Surfaces */
+.bg-surface-card {
+  background-color: rgba(255, 255, 255, var(--nn-glass-alpha)) !important;
+  backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  box-shadow: 0 8px 30px rgba(15, 41, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+article.bg-surface-card:hover,
+section.bg-surface-card:hover {
+  box-shadow: 0 14px 38px rgba(10, 143, 131, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glass Header & Sidebar */
+header.sticky,
+aside#officer-sidebar {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Dynamic Accent Overrides */
+.bg-primary {
+  background-color: var(--nn-accent) !important;
+}
+.bg-primary-container {
+  background-color: var(--nn-accent-soft) !important;
+}
+.border-primary {
+  border-color: var(--nn-accent) !important;
+}
+
+/* Button & Interactive Micro-animations */
+a[class*="rounded-"],
+button[class*="rounded-"] {
+  border-radius: var(--nn-btn-radius);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+a:hover .material-symbols-outlined,
+button:hover .material-symbols-outlined {
+  transform: scale(1.12) translateY(-1px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Scale Performance: Edge-fast rendering for millions of concurrent users */
+main > section,
+main > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Senior Citizen & Adult Accessibility Mode (A+ Large Text & High Contrast) */
+body.nn-senior-mode {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.nn-senior-mode .text-body-md,
+body.nn-senior-mode .text-body-lg,
+body.nn-senior-mode p,
+body.nn-senior-mode td {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+body.nn-senior-mode .text-label-sm {
+  font-size: 0.9375rem !important;
+}
+body.nn-senior-mode .text-on-surface-variant {
+  color: #2C4347 !important;
+}
+body.nn-senior-mode .border-outline {
+  border-color: #96ABA6 !important;
+}
+body.nn-senior-mode a[class*="rounded-"],
+body.nn-senior-mode button[class*="rounded-"],
+body.nn-senior-mode input,
+body.nn-senior-mode select {
+  min-height: 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-surface-card,
+  a[class*="rounded-"],
+  button[class*="rounded-"],
+  a:hover .material-symbols-outlined,
+  button:hover .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Ambient Moving Background -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="animate-orb-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary-container/70 blur-3xl"></div>
+    <div class="animate-orb-2 absolute bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-success-container/50 blur-3xl"></div>
+  </div>
+
+  <!-- Top Search & Nav Bar -->
+  <header class="w-full bg-surface-card/90 backdrop-blur-md border-b border-outline sticky top-0 z-50">
+    <div class="mx-auto py-2.5 min-h-[4rem] flex flex-wrap items-center justify-between gap-3 w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="window.history.back()" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Go back" title="Back">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <a href="../01-landing/01_landing.html" class="group flex items-center gap-2">
+          <span class="w-11 h-11 rounded-xl bg-white/95 border border-outline shadow-sm flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-110"><img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Website Icon" class="nn-brand-logo-img w-full h-full object-contain"/></span>
+          <span class="font-headline text-headline-md text-on-surface">NewNivaran</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-surface border border-outline-strong w-full sm:w-auto sm:min-w-[270px] order-3 sm:order-2">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+        <input type="text" id="track-search-input" value="" placeholder="Enter Ticket ID" aria-label="Lookup Ticket ID" class="flex-1 min-w-0 bg-transparent border-none text-mono-md font-mono text-on-surface focus:ring-0 focus:outline-none">
+        <button id="track-search-btn" type="button" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Track</button>
+      </div>
+
+      <div class="flex items-center gap-2.5 order-2 sm:order-3">
+        <a href="../09-citizen-history/09_citizen_history.html" class="hidden sm:inline-block px-3 py-1.5 rounded-md text-label-lg text-on-surface-variant hover:text-on-surface">My Grievances</a>
+        <a href="../02-submit-chat/02_submit_chat.html" class="group inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-highlight">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="hidden sm:inline">New Complaint</span>
+          <span class="sm:hidden">New</span>
+        </a>
+      <a href="../01-landing/01_landing.html" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Home" title="Home">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full mx-auto py-gutter-lg sm:py-gutter-xl flex flex-col gap-6 max-w-full px-4 sm:px-6 lg:px-8">
+    <!-- Ticket Hero Summary Card -->
+    <section class="animate-enter bg-surface-card border border-outline rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-5 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <img id="track-idle-mag-bug" src="/static/icons/magnifier_search_bug.svg?v=20261227n" alt="Animated ticket discovery magnifier" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-surface p-1 border border-outline/60 shrink-0 pointer-events-none select-none"/>
+          <div class="flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="track-gid" class="font-mono text-headline-md text-on-surface tabular-nums">—</span>
+            <span id="track-status" class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm">Pending Lookup</span>
+            <span id="track-masked-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-urgent-container text-on-urgent-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield_lock</span>
+              <span>Identity Masked End-to-End</span>
+            </span>
+          </div>
+          <h1 id="track-title" class="font-headline text-headline-md text-on-surface">Enter or select a Ticket ID</h1>
+          <p id="track-dept" class="text-body-md text-on-surface-variant">Open any grievance directly using its created Track ID.</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1 max-w-md">
+            <input type="text" id="track-hero-input" placeholder="Enter your Track ID" aria-label="Track Grievance ID" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-lg border border-outline-strong bg-surface font-mono text-body-md text-on-surface focus:border-primary focus:outline-none">
+            <button id="track-hero-btn" type="button" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-label-lg">Open Ticket</button>
+          </div>
+          </div>
+        </div>
+
+        <div class="w-full sm:w-auto sm:min-w-[260px] p-gutter-md rounded-md bg-surface border border-outline flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 text-label-sm">
+            <span class="text-on-surface-variant">Resolution Status</span>
+            <span id="track-sla-text" class="font-mono text-on-surface-variant font-label tabular-nums">—</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-variant overflow-hidden">
+            <div id="track-sla-bar" class="h-full w-0 bg-primary rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="track-image-verify-box" class="hidden p-gutter-md rounded-lg border flex flex-col gap-3"></div>
+
+      <div id="track-cluster-box" class="hidden p-gutter-md rounded-md bg-primary-container border border-outline flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-container shrink-0" aria-hidden="true">hub</span>
+          <p id="track-cluster-text" class="text-body-md text-on-primary-container"></p>
+        </div>
+      </div>
+
+      <div id="track-work-order-box" class="hidden p-gutter-md rounded-md bg-surface border border-outline flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">engineering</span>
+          <div>
+            <span class="text-label-sm font-label text-on-surface block">Live Field Crew Dispatch</span>
+            <span id="track-wo-detail" class="text-label-sm text-on-surface-variant font-mono"></span>
+          </div>
+        </div>
+        <span id="track-wo-badge" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm"></span>
+      </div>
+    </section>
+
+    <!-- Evidence & Notifications -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+      <div class="lg:col-span-7 bg-surface-card border border-outline rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="Animated case document inspection" class="w-14 h-12 shrink-0 pointer-events-none select-none"/>
+            <h2 class="font-headline text-title-md text-on-surface">Assessment &amp; Attached Evidence</h2>
+          </div>
+          <span id="track-ai-badge" class="px-2.5 py-0.5 rounded-full bg-surface-variant text-label-sm font-mono text-on-surface-variant">Citizen Summary</span>
+        </div>
+        <div id="track-ai-explanation" class="text-body-md text-on-surface-variant flex flex-col gap-2">Summary and attached evidence will appear here.</div>
+        <div id="track-evidence-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="lg:col-span-5 bg-surface-card border border-outline rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-4 shadow-sm">
+        <h2 class="font-headline text-title-md text-on-surface">Citizen Updates &amp; Alert Log</h2>
+        <div id="track-notif-list" class="flex flex-col gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Satisfaction & Dispute Actions -->
+    <section id="track-actions-section" class="bg-surface-card border border-outline rounded-lg p-4 sm:p-gutter-lg flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div class="flex flex-col gap-1 max-w-xl">
+        <h2 class="font-headline text-headline-md text-on-surface">Are you satisfied with the repair?</h2>
+        <p class="text-body-md text-on-surface-variant">Confirming closes the ticket. Disputing immediately reopens the case and alerts the Officer Triage Queue.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="../03b-dispute-reopen/03b_dispute_reopen.html" class="group inline-flex items-center gap-2 px-5 py-3 rounded-md bg-urgent-container border border-urgent text-on-urgent-container font-label text-label-lg hover:bg-urgent hover:text-on-urgent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report_problem</span>
+          <span>Dispute &amp; Reopen Case</span>
+        </a>
+        <a href="../03c-rate-resolution/03c_rate_resolution.html" class="group inline-flex items-center gap-2 px-5 py-3 rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+          <span>Confirm Resolved &amp; Rate</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+</body></html>

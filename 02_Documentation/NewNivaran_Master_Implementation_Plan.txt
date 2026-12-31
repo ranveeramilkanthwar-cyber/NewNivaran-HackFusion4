@@ -1,0 +1,185 @@
+================================================================================
+  NEWNIVARAN — MASTER IMPLEMENTATION PLAN (v3.0: HUMANIZED, WINNING, 10M-SCALE)
+  HackFusion 4.0 | Agentic AI-Powered Grievance Redressal System
+  Team: Alchemists (M.G.M.'s College Of Engineering, IT)
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+  1. Audit of Provided Files & Strict "Provided Datasets Only" Rule
+  2. The 6 Required Agents + HackFusion Mandatory APIs & Compliance
+  3. System Design: Dual-Mode (Zero-Docker Laptop Demo -> 10M Concurrent Scale)
+  4. Zero-Trust Security, Privacy Vault & Responsible AI Guardrails
+  5. Humanized Civic-Editorial UI/UX & Copy (No Robotic "AI Look", No Old Gov Look)
+  6. Winning Open-Source Python Tech Stack (Zero Node.js Runtime)
+  7. Database Schema (Exact Match to Provided CSV IDs + Production Extensions)
+  8. Required API Keys & Environment Variables (.env)
+  9. Modular 4-Chunk Parallel Architecture (Built Across 4 Parallel Agents)
+ 10. End-to-End Workflows (Intake, Policy Gate, Duplicate/SLA, Action/Dispute)
+ 11. 8 Interconnected Pages (Built Working + Stitch-Swappable)
+ 12. Judge Demo Script (3 Mandatory Scenarios)
+
+
+================================================================================
+1. AUDIT OF PROVIDED FILES & STRICT DATASET RULE
+================================================================================
+STRICT RULE FOR HACKATHON COMPLIANCE:
+  We use ONLY the 3 provided datasets in M:\Hackfusion 4\ — ZERO external or
+  web-scraped grievance datasets! Every category, department, SLA, policy flag,
+  historical precedent, and ML training feature comes strictly from:
+    1. department_directory.csv      (20 departments: D001 to D020, 16 Nanded talukas)
+    2. grievance_category_master.csv (30 categories: C001 to C030 — Policy Truth)
+    3. mock_grievance_history.csv    (800 rows: GRV-00001 to GRV-00800, 2024-2026)
+
+Key Facts Verified Directly from CSVs:
+  - 5 categories (C010, C017, C018, C026, C030) have:
+      sensitive=True, identity_hiding=True, auto_resolution_allowed=False.
+  - Across all 800 history rows, ZERO sensitive rows are ai_auto_closed=True.
+  - Status values in history: Submitted (84), In Progress (220), Resolved (202), Closed (294).
+  - Actors in history: HUMAN_OFFICER (403), NOT_RESOLVED (304), AI_SYSTEM_DEMO (93).
+  - Live AI actions MUST log under reserved actor "AI_SYSTEM" with:
+      { actor, model, confidence, timestamp, reasoning }.
+
+
+================================================================================
+2. THE 6 REQUIRED AGENTS + MANDATORY HACKFUSION APIS
+================================================================================
+  [Agent 1] Conversational Intake Agent (intake_agent.py)
+     - Voice (Browser Web Speech mr-IN / hi-IN / en-IN + Groq Whisper fallback)
+       and text in Marathi, Hindi, Hinglish, and English.
+     - Extracts: category_id, subcategory, clean summary, taluka/locality, urgency,
+       missing_details. Asks warm, human follow-up questions in citizen's language.
+     - Mandatory Citizen Confirmation Gate before ticket submission.
+
+  [Agent 2] Case Memory Agent / Vector RAG (memory_agent.py)
+     - Indexes ONLY the 800 provided mock_grievance_history.csv records (+ live DB).
+     - Uses persistent ChromaDB (artifacts/chroma_db/) + multilingual hybrid cosine
+       similarity (plus optional Gemini dense embeddings) & reviewer re-indexing.
+     - Returns top-k past precedents as SUPPORTING EVIDENCE ONLY (never verdicts).
+
+  [Agent 3] Policy Agent / Master Gate (policy_agent.py)
+     - Deterministic Python Rules Engine reading grievance_category_master.csv.
+     - Hard-coded invariants (cannot be overridden by any LLM prompt):
+       * sensitive == True        -> Hold in Human Officer Queue. NEVER auto-close.
+       * identity_hiding == True  -> Encrypt reporter PII in AES-256-GCM Vault & mask.
+       * confidence < 0.80        -> Hold in Human Officer Queue with RAG evidence.
+       * unknown category         -> Hold in Human Officer Queue.
+       * routine & confident      -> Auto-route + dispatch work-order.
+
+  [Agent 4] Duplicate Detection & Grouping Agent (duplicate_agent.py)
+     - Multi-factor clustering: Semantic similarity + H3 Geo-Cell (h3-py) +
+       Taluka + configurable Time Window (72h default).
+     - Groups related complaints under one Incident Group (INC-XXXX) while
+       preserving EVERY citizen's own GRV-XXXXX ID and individual updates.
+
+  [Agent 5] Predictive Intelligence Agent (predictive_agent.py)
+     - Real scikit-learn model (GradientBoosting / RandomForest) trained strictly
+       on mock_grievance_history.csv resolution durations vs sla_days.
+     - Holistic priority = severity x urgency x affected_population (not raw volume).
+     - Fires pre-emptive SLA Breach escalation alerts BEFORE deadlines miss.
+     - Marks all AI risk scores & summaries "AI-Generated • Unverified".
+
+  [Agent 6] Real-World Action Agent & Dispute Loop (action_agent.py)
+     - Updates DB status, assigns responsible department/officer from D001..D020,
+       fires SSRF-safe HMAC-signed work-order webhooks (n8n / webhook.site / mock),
+       logs simulated WhatsApp & Email confirmations.
+     - Citizen Dispute Loop: Citizen confirms (closes) OR disputes (auto-reopens
+       and routes straight to Human Officer Queue).
+
+Mandatory REST Endpoints (HackFusion Dataset Guide + v1 Extensions):
+  - GET   /api/categories               (Source of truth policy rules)
+  - GET   /api/departments              (20 department directory entries)
+  - GET   /api/grievances/history       (Searchable 800-row history)
+  - POST  /api/grievances               (Create ticket -> runs 6-agent pipeline)
+  - PATCH /api/grievances/{id}/assign   (Assign department/officer + audit)
+  - PATCH /api/grievances/{id}/status   (Update status + audit)
+  - POST  /api/work-orders              (Dispatch work-order webhook)
+  - GET   /api/audit-logs               (View AI_SYSTEM + HUMAN_OFFICER logs)
+
+
+================================================================================
+3. SYSTEM DESIGN: LAPTOP DEMO MODE + 10-MILLION CONCURRENT USER SCALE
+================================================================================
+Important Environment Note:
+  Docker is NOT required to run locally on your Windows laptop! Our dual-mode
+  Python system runs natively with `uv` + Python 3.11 (SQLite WAL + in-process
+  asyncio Event Bus + ChromaDB/hybrid vector store), while supporting instant
+  switch via `.env` (`SCALE_MODE=cluster`) to 10M-scale cloud infrastructure:
+
+  1. Edge CDN + WAF + Turnstile: Absorbs ~80% static/read traffic at edge.
+  2. Presigned Direct Uploads (S3/R2): Voice audio & photos upload straight from
+     browser to object storage — zero media bytes hit FastAPI RAM.
+  3. Stateless FastAPI + Gunicorn/Uvicorn (uvloop) Pods:
+     `POST /api/grievances` emits to Kafka / Redis Streams in <15 ms (HTTP 202)
+     and pushes live milestone updates over SSE backed by Redis Pub/Sub.
+  4. O(1) H3 Geo-Time Pre-Filtering:
+     Redis Sorted Set `h3:{cell_id}:{category_id}` narrows 10M tickets down to
+     ~20 local candidates in <1 ms BEFORE vector similarity runs.
+  5. Multi-Provider LLM Router & Semantic Cache:
+     Gemini 2.5 Flash <-> Groq Llama 3.3 fallback + deterministic offline fallback
+     so live hackathon demos NEVER crash even if an API rate-limits!
+  6. PostgreSQL 16 + Citus Sharding + PgBouncer + ClickHouse OLAP:
+     District/month partitioning + read replicas + non-PII analytics store.
+
+
+================================================================================
+4. ZERO-TRUST SECURITY & RESPONSIBLE AI GUARDRAILS
+================================================================================
+  - Argon2id password hashing + RS256/HS256 JWT + HttpOnly cookies + ABAC.
+  - Isolated AES-256-GCM PII Vault (`pii_vault` table): strips/tokenizes reporter
+    name, phone, exact location (`ANON-XXXX`) BEFORE LLM calls, Langfuse logs,
+    or webhooks whenever `identity_hiding=True` or confidential mode is chosen.
+  - Audited PII Unmasking: Only authorized liaison officers can unmask with a
+    mandatory typed reason recorded in the audit log.
+  - Prompt-Injection Sanitizer (`prompt_guard.py`) + Deterministic Policy Gate.
+  - SSRF Webhook Guard (`ssrf_guard.py`) + HMAC-SHA256 webhook signatures.
+  - Tamper-Evident SHA-256 Hash-Chained `AI_SYSTEM` Audit Logs.
+
+
+================================================================================
+5. HUMANIZED CIVIC-EDITORIAL UI/UX (NO ROBOTIC AI LOOK, NO OLD GOV PORTAL)
+================================================================================
+  - Design Inspiration: Warm neighbourhood helpdesk + Apple Wallet + Linear.
+  - Color Palette:
+      * Warm Stone Paper Canvas : #FAF8F5
+      * Clean Paper Cards       : #FFFFFF (border #E6E1D8)
+      * Deep Civic River Teal   : #0E6F67 (soft wash #E6F2F0)
+      * Terracotta Alert        : #C85A32 (soft wash #FCEEE8)
+      * Warm Amber SLA Warning  : #B45309 (soft wash #FEF4E4)
+      * Forest Resolved Green   : #15803D (soft wash #EAF7EE)
+      * Deep Charcoal Ink       : #1A262B | Soft Slate: #5B6B73
+  - Fonts: Plus Jakarta Sans + Noto Sans Devanagari (crisp Marathi/Hindi) + JetBrains Mono.
+  - Humanized Micro-Copy:
+      * No purple glowing "AI magic" gradients or robotic system jargon.
+      * Citizen sees: "Tell us what happened in your own words — Marathi, Hindi, or English."
+      * Sensitive cases show calm reassurance: "Protected Report — Only an authorised officer can view your contact details."
+
+
+================================================================================
+6. MODULAR 4-CHUNK PARALLEL BUILD PLAN (OPEN-SOURCE PYTHON STACK)
+================================================================================
+Built simultaneously by 4 isolated parallel worker chunks:
+
+  CHUNK 1 — Security, Database & Dataset Pipeline
+    - `requirements.txt`, `.env.example`, `app/config.py`
+    - `app/db/session.py`, `app/db/models.py`, `app/db/repository.py`, `app/db/cache.py`
+    - `app/security/{auth,pii_vault,prompt_guard,ssrf_guard,rate_limit}.py`
+    - `scripts/seed_database.py`, `scripts/train_sla_model.py`
+
+  CHUNK 2 — The 6 Agents + Vector RAG + ML SLA Predictor + Langfuse
+    - `app/db/vector_store.py`
+    - `app/agents/{intake_agent,memory_agent,policy_agent,duplicate_agent,predictive_agent,action_agent,orchestrator}.py`
+
+  CHUNK 3 — FastAPI REST APIs, Async Workers, SSE & Webhooks
+    - `app/workers/{event_bus,tasks,sse_broker}.py`
+    - `app/api/{v1_public,v1_intake,v1_grievances,v1_officer,v1_radar,pages}.py`
+    - `app/main.py`, `workflows/newnivaran_n8n.json`, `Dockerfile`, `docker-compose.yml`
+
+  CHUNK 4 — 8 Humanized Interconnected Web Pages + Automated Test Suite
+    - `app/web/templates/{_base,_officer_shell,01_landing,02_submit_chat,03_track_ticket,04_officer_login,05_officer_queue,06_officer_case_detail,07_clusters_sla,08_analytics_map}.html`
+    - `app/web/static/{css/app.css,js/citizen_voice.js,js/tracker_sse.js,js/officer_workbench.js}`
+    - `tests/{test_policy_gate,test_duplicate_geo,test_security,test_dispute_loop,test_api_e2e}.py`
+    - `README.md`
+
+  * Bonus: If you still export custom Google Stitch templates later, they drop straight into `app/web/templates/` with matching API endpoints!
+================================================================================

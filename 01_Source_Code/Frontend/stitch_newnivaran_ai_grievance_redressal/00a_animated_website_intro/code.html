@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Welcome &amp; Animated Intro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.04); }
+    }
+    @keyframes introReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes shimmerBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .animate-float-slow { animation: floatSlow 9s ease-in-out infinite; }
+    .animate-reveal-1 { animation: introReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .animate-reveal-2 { animation: introReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+    .animate-reveal-3 { animation: introReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+    .animate-reveal-4 { animation: introReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+    .animate-ring { animation: ringPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .animate-shimmer { animation: shimmerBar 2.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-reveal-1, .animate-reveal-2, .animate-reveal-3, .animate-reveal-4, .animate-ring, .animate-shimmer {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #nn-startup-intro .nn-si-anim {
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* =====================================================================
+     * NewNivaran Graphical Motion Startup Intro (Animated Magnifying Glass)
+     * ===================================================================== */
+    #nn-startup-intro {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      padding: 1.5rem;
+      background-color: var(--nn-page-bg, #EEF6F4);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      user-select: none;
+    }
+    #nn-startup-intro.is-exiting {
+      opacity: 0 !important;
+      transform: scale(1.035) !important;
+      filter: blur(5px);
+      pointer-events: none !important;
+    }
+    #nn-startup-intro.is-done {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    html.nn-intro-seen #nn-startup-intro:not(.is-playing) {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    .nn-si-stage {
+      position: relative;
+      width: min(350px, 84vw);
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nn-si-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 22px 34px rgba(15, 41, 46, 0.14));
+    }
+    html[data-nn-theme="midnight"] .nn-si-svg,
+    html[data-nn-theme="emerald-night"] .nn-si-svg {
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Keyframe Choreography (0.0s -> 2.85s) */
+    @keyframes nnSiRadarDraw {
+      0% { stroke-dashoffset: 620; opacity: 0; transform: scale(0.84); }
+      28% { opacity: 0.7; }
+      72% { stroke-dashoffset: 0; opacity: 0.55; transform: scale(1); }
+      100% { stroke-dashoffset: 0; opacity: 0.28; transform: scale(1.04); }
+    }
+    @keyframes nnSiDocPop {
+      0% { opacity: 0; transform: translateY(28px) scale(0.82) rotate(-3deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(0.6deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes nnSiAvatarPop {
+      0% { opacity: 0; transform: scale(0.2); }
+      70% { opacity: 1; transform: scale(1.14); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes nnSiBarDraw {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes nnSiBarGlow {
+      0%, 100% { fill-opacity: 0.82; filter: none; }
+      50% { fill-opacity: 1; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.75)); }
+    }
+    @keyframes nnSiDotCheck {
+      0% { opacity: 0; transform: scale(0); }
+      70% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes nnSiHandOrbit {
+      0% { opacity: 0; transform: translate(108px, 84px) rotate(19deg) scale(0.80); }
+      15% { opacity: 1; transform: translate(-18px, -28px) rotate(-7deg) scale(1.03); }
+      38% { opacity: 1; transform: translate(26px, -10px) rotate(6deg) scale(1.04); }
+      60% { opacity: 1; transform: translate(-14px, 20px) rotate(-5deg) scale(1.03); }
+      78% { opacity: 1; transform: translate(12px, 12px) rotate(3deg) scale(1.04); }
+      92%, 100% { opacity: 1; transform: translate(0px, -2px) rotate(0deg) scale(1.06); }
+    }
+    @keyframes nnSiGlintSweep {
+      0% { transform: translate(-54px, -54px) rotate(28deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      50% { transform: translate(54px, 54px) rotate(28deg); opacity: 0; }
+      100% { transform: translate(54px, 54px) rotate(28deg); opacity: 0; }
+    }
+    @keyframes nnSiTickBounce {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+    @keyframes nnSiVerifyPulse {
+      0% { transform: scale(0.85); opacity: 0; }
+      28% { opacity: 0.85; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    @keyframes nnSiCheckDraw {
+      0% { stroke-dashoffset: 48; opacity: 0; }
+      20% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes nnSiSparklePop {
+      0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+      55% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+      100% { opacity: 0.85; transform: scale(0.95) rotate(0deg); }
+    }
+    @keyframes nnSiWordReveal {
+      0% { opacity: 0; transform: translateY(24px); letter-spacing: 0.16em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: -0.02em; }
+    }
+    @keyframes nnSiRuleExpand {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes nnSiSubFade {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 0.88; transform: translateY(0); }
+    }
+    @keyframes nnSiProgressFill {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    .nn-si-radar-1 {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nnSiRadarDraw 2.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+    .nn-si-radar-2 {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nnSiRadarDraw 3.1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+    }
+    .nn-si-doc {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: nnSiDocPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards;
+    }
+    .nn-si-avatar {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: nnSiAvatarPop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards;
+    }
+    .nn-si-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    .nn-si-bar-1 { animation: nnSiBarDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards, nnSiBarGlow 0.85s ease 1.48s 1; }
+    .nn-si-bar-2 { animation: nnSiBarDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards, nnSiBarGlow 0.85s ease 1.95s 1; }
+    .nn-si-bar-3 { animation: nnSiBarDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.89s forwards, nnSiBarGlow 0.85s ease 2.42s 1; }
+    .nn-si-bar-4 { animation: nnSiBarDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 1.06s forwards, nnSiBarGlow 0.85s ease 2.88s 1; }
+
+    .nn-si-dot { transform-box: fill-box; transform-origin: center; opacity: 0; }
+    .nn-si-dot-1 { animation: nnSiDotCheck 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 1.58s forwards; }
+    .nn-si-dot-2 { animation: nnSiDotCheck 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 2.05s forwards; }
+    .nn-si-dot-3 { animation: nnSiDotCheck 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 2.52s forwards; }
+    .nn-si-dot-4 { animation: nnSiDotCheck 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 2.98s forwards; }
+
+    .nn-si-hand-mag {
+      transform-box: fill-box;
+      transform-origin: 42% 48%;
+      opacity: 0;
+      animation: nnSiHandOrbit 3.35s cubic-bezier(0.25, 0.85, 0.3, 1) 0.65s forwards;
+    }
+    .nn-si-glint {
+      animation: nnSiGlintSweep 2.05s ease-in-out 1.35s 2;
+    }
+    .nn-si-tick-1 { animation: nnSiTickBounce 1.45s ease-in-out 0.8s 3; }
+    .nn-si-tick-2 { animation: nnSiTickBounce 1.45s ease-in-out 1.15s 3; }
+
+    .nn-si-verify-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: nnSiVerifyPulse 1.25s cubic-bezier(0.22, 1, 0.36, 1) 3.42s forwards;
+    }
+    .nn-si-check {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      opacity: 0;
+      animation: nnSiCheckDraw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 3.48s forwards;
+    }
+    .nn-si-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+    .nn-si-spark-1 { animation: nnSiSparklePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 3.50s forwards; }
+    .nn-si-spark-2 { animation: nnSiSparklePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 3.66s forwards; }
+    .nn-si-spark-3 { animation: nnSiSparklePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 3.82s forwards; }
+
+    .nn-si-wordmark-clip {
+      overflow: hidden;
+      padding: 0.1rem 0.5rem;
+    }
+    .nn-si-wordmark {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: #0F292E;
+      opacity: 0;
+      animation: nnSiWordReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.50s forwards;
+    }
+    html[data-nn-theme="midnight"] .nn-si-wordmark,
+    html[data-nn-theme="emerald-night"] .nn-si-wordmark {
+      color: #F8FAFC;
+    }
+    .nn-si-accent-rule {
+      width: 112px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0A8F83, #34D399, #FDBA74);
+      transform-origin: center;
+      transform: scaleX(0);
+      opacity: 0;
+      animation: nnSiRuleExpand 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.15s forwards;
+    }
+    html[data-nn-theme="saffron"] .nn-si-accent-rule {
+      background: linear-gradient(90deg, #C2410C, #F59E0B, #0A8F83);
+    }
+    .nn-si-micro {
+      font-family: "JetBrains Mono", "Inter", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0F766E;
+      opacity: 0;
+      animation: nnSiSubFade 0.80s ease 2.42s forwards;
+    }
+    html[data-nn-theme="saffron"] .nn-si-micro { color: #9A3412; }
+    html[data-nn-theme="midnight"] .nn-si-micro,
+    html[data-nn-theme="emerald-night"] .nn-si-micro { color: #5EEAD4; }
+
+    .nn-si-progress-track {
+      width: 176px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.16);
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+    html[data-nn-theme="midnight"] .nn-si-progress-track,
+    html[data-nn-theme="emerald-night"] .nn-si-progress-track {
+      background: rgba(94, 234, 212, 0.18);
+    }
+    .nn-si-progress-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--nn-accent, #0A8F83), #34D399);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: nnSiProgressFill 4.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.08s forwards;
+    }
+    #nn-si-skip {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: clamp(1rem, 3vw, 2rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #0F292E;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px -8px rgba(15, 41, 46, 0.2);
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+    #nn-si-skip:hover {
+      background: #0A8F83;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    html[data-nn-theme="midnight"] #nn-si-skip,
+    html[data-nn-theme="emerald-night"] #nn-si-skip {
+      color: #F8FAFC;
+      background: rgba(17, 34, 52, 0.78);
+    }
+  </style>
+  <style>/* NewNivaran Glassmorphism & Interactive Motion Theme */
+:root {
+  --nn-accent: #0D968A;
+  --nn-accent-soft: #E8F6F4;
+  --nn-glass-alpha: 0.78;
+  --nn-glass-blur: 18px;
+  --nn-btn-radius: 0.75rem;
+}
+
+/* Frosted Glass Surfaces */
+.bg-surface-card {
+  background-color: rgba(255, 255, 255, var(--nn-glass-alpha)) !important;
+  backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  box-shadow: 0 8px 30px rgba(15, 41, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+article.bg-surface-card:hover,
+section.bg-surface-card:hover {
+  box-shadow: 0 14px 38px rgba(10, 143, 131, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glass Header & Sidebar */
+header.sticky,
+aside#officer-sidebar {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Dynamic Accent Overrides */
+.bg-primary {
+  background-color: var(--nn-accent) !important;
+}
+.bg-primary-container {
+  background-color: var(--nn-accent-soft) !important;
+}
+.border-primary {
+  border-color: var(--nn-accent) !important;
+}
+
+/* Button & Interactive Micro-animations */
+a[class*="rounded-"],
+button[class*="rounded-"] {
+  border-radius: var(--nn-btn-radius);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+a:hover .material-symbols-outlined,
+button:hover .material-symbols-outlined {
+  transform: scale(1.12) translateY(-1px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Scale Performance: Edge-fast rendering for millions of concurrent users */
+main > section,
+main > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Senior Citizen & Adult Accessibility Mode (A+ Large Text & High Contrast) */
+body.nn-senior-mode {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.nn-senior-mode .text-body-md,
+body.nn-senior-mode .text-body-lg,
+body.nn-senior-mode p,
+body.nn-senior-mode td {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+body.nn-senior-mode .text-label-sm {
+  font-size: 0.9375rem !important;
+}
+body.nn-senior-mode .text-on-surface-variant {
+  color: #2C4347 !important;
+}
+body.nn-senior-mode .border-outline {
+  border-color: #96ABA6 !important;
+}
+body.nn-senior-mode a[class*="rounded-"],
+body.nn-senior-mode button[class*="rounded-"],
+body.nn-senior-mode input,
+body.nn-senior-mode select {
+  min-height: 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-surface-card,
+  a[class*="rounded-"],
+  button[class*="rounded-"],
+  a:hover .material-symbols-outlined,
+  button:hover .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col relative overflow-x-hidden pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Static Clean Background (Moving Ambient Background Removed) -->
+
+  <!-- Graphical Motion Startup Intro (Animated Logo with Moving Magnifying Glass — Plays Once Per Visit + On Replay) -->
+  <script>(function(){try{if(sessionStorage.getItem('nn_startup_intro_seen')==='1'){document.documentElement.classList.add('nn-intro-seen');}}catch(e){}})();</script>
+  <div id="nn-startup-intro" role="presentation" aria-label="NewNivaran animated startup intro">
+    <div class="nn-si-stage">
+      <svg class="nn-si-svg" viewBox="0 0 340 250" width="340" height="250" aria-hidden="true">
+        <defs>
+          <linearGradient id="nnSiLensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+            <stop offset="52%" stop-color="#99F6E4" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#0A8F83" stop-opacity="0.14"/>
+          </linearGradient>
+          <linearGradient id="nnSiGlintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="nnSiLensClip">
+            <circle cx="131" cy="131" r="40"/>
+          </clipPath>
+        </defs>
+
+        <!-- Concentric Minimal Geometric Inspection Rings -->
+        <circle class="nn-si-anim nn-si-radar-1" cx="154" cy="122" r="92" fill="none" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="10 8"/>
+        <circle class="nn-si-anim nn-si-radar-2" cx="154" cy="122" r="112" fill="none" stroke="#0A8F83" stroke-opacity="0.18" stroke-width="1.2"/>
+
+        <!-- Left Dual Kinetic Accent Ticks matching Website Logo -->
+        <line class="nn-si-anim nn-si-tick-1" x1="58" y1="84" x2="58" y2="112" stroke="#2DD4BF" stroke-width="3.2" stroke-linecap="round"/>
+        <line class="nn-si-anim nn-si-tick-2" x1="67" y1="102" x2="67" y2="126" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Civic Grievance Document Sheet (Logo Core) -->
+        <g class="nn-si-anim nn-si-doc">
+          <path d="M 120 44 H 194 A 7 7 0 0 1 201 51 V 172 A 7 7 0 0 1 194 179 H 109 A 7 7 0 0 1 102 172 V 62 Z" fill="#FFFFFF" stroke="#475569" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Folded Dog-Ear Corner -->
+          <path d="M 102 62 H 115 A 5 5 0 0 0 120 57 V 44" fill="#F1F5F9" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Peach Circular Citizen Avatar Badge Top-Right -->
+          <g class="nn-si-anim nn-si-avatar">
+            <circle cx="177" cy="70" r="15.5" fill="#FDBA74" stroke="#475569" stroke-width="2.2"/>
+            <circle cx="177" cy="66" r="4.8" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+            <path d="M 167 81.5 C 169 75, 185 75, 187 81.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- 4 Animated Teal Grievance Inspection Bars + Micro Verified Dots -->
+          <rect class="nn-si-anim nn-si-bar nn-si-bar-1" x="116" y="99" width="60" height="6" rx="3" fill="#34D399"/>
+          <circle class="nn-si-anim nn-si-dot nn-si-dot-1" cx="185" cy="102" r="3.4" fill="#059669"/>
+
+          <rect class="nn-si-anim nn-si-bar nn-si-bar-2" x="116" y="115" width="54" height="6" rx="3" fill="#34D399"/>
+          <circle class="nn-si-anim nn-si-dot nn-si-dot-2" cx="179" cy="118" r="3.4" fill="#059669"/>
+
+          <rect class="nn-si-anim nn-si-bar nn-si-bar-3" x="116" y="131" width="60" height="6" rx="3" fill="#2DD4BF"/>
+          <circle class="nn-si-anim nn-si-dot nn-si-dot-3" cx="185" cy="134" r="3.4" fill="#0A8F83"/>
+
+          <rect class="nn-si-anim nn-si-bar nn-si-bar-4" x="116" y="147" width="48" height="6" rx="3" fill="#2DD4BF"/>
+          <circle class="nn-si-anim nn-si-dot nn-si-dot-4" cx="173" cy="150" r="3.4" fill="#0A8F83"/>
+
+          <line x1="116" y1="164" x2="156" y2="164" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Moving Hand + Magnifying Glass Sweeping & Locking Onto the Case Document -->
+        <g class="nn-si-anim nn-si-hand-mag">
+          <!-- Verification Pulse Ring Emitted When Glass Locks Center -->
+          <circle class="nn-si-anim nn-si-verify-ring" cx="131" cy="131" r="46" fill="none" stroke="#10B981" stroke-width="3"/>
+
+          <!-- Magnifier Handle -->
+          <g transform="translate(164 145) rotate(14)">
+            <rect x="0" y="-7" width="72" height="14" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="2.8"/>
+          </g>
+
+          <!-- Circular Glass Lens + Real Optical Light Sweep -->
+          <circle cx="131" cy="131" r="42" fill="url(#nnSiLensGrad)"/>
+          <g clip-path="url(#nnSiLensClip)">
+            <rect class="nn-si-anim nn-si-glint" x="112" y="75" width="24" height="115" fill="url(#nnSiGlintGrad)"/>
+          </g>
+          <!-- Double Slate & Crisp White Bezel -->
+          <circle cx="131" cy="131" r="45.5" fill="none" stroke="#FFFFFF" stroke-width="7.2"/>
+          <circle cx="131" cy="131" r="49" fill="none" stroke="#475569" stroke-width="2.8"/>
+          <circle cx="131" cy="131" r="41.8" fill="none" stroke="#475569" stroke-width="2.4"/>
+          <!-- Specular Arc Inside Lens -->
+          <path d="M 97 120 A 36 36 0 0 1 122 95" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+          <!-- Verified Emerald Checkmark Drawn Inside Magnifier Lens -->
+          <path class="nn-si-anim nn-si-check" d="M 116 132 L 127 143 L 148 119" fill="none" stroke="#059669" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Articulated Hand + 4 Curled Fingers + Peach Sleeve Cuff -->
+          <path d="M 181 134 C 190 123, 208 122, 226 134 L 234 139 L 232 167 L 204 171 C 190 171, 181 163, 181 153 Z" fill="#FFFFFF" stroke="#475569" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M 180 140 C 189 133, 203 134, 208 141 C 210 146, 201 149, 190 148" fill="#FFFFFF" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="182" y="151" width="12.5" height="22" rx="6.2" transform="rotate(14 188 162)" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+          <rect x="194" y="153" width="12.5" height="22" rx="6.2" transform="rotate(14 200 164)" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+          <rect x="206" y="155" width="12.5" height="21" rx="6.2" transform="rotate(14 212 165)" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+          <rect x="218" y="158" width="11.5" height="18.5" rx="5.8" transform="rotate(14 224 167)" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+          <!-- Peach Sleeve Cuff -->
+          <rect x="230" y="134" width="22" height="35" rx="4" transform="rotate(-6 241 151)" fill="#FDBA74" stroke="#475569" stroke-width="2.6"/>
+        </g>
+
+        <!-- Minimal Vector Verification Sparkles -->
+        <path class="nn-si-anim nn-si-spark nn-si-spark-1" d="M 218 52 L 221 60 L 229 63 L 221 66 L 218 74 L 215 66 L 207 63 L 215 60 Z" fill="#0A8F83"/>
+        <path class="nn-si-anim nn-si-spark nn-si-spark-2" d="M 78 166 L 80 172 L 86 174 L 80 176 L 78 182 L 76 176 L 70 174 L 76 172 Z" fill="#FDBA74"/>
+        <path class="nn-si-anim nn-si-spark nn-si-spark-3" d="M 252 94 L 254 99 L 259 101 L 254 103 L 252 108 L 250 103 L 245 101 L 250 99 Z" fill="#34D399"/>
+      </svg>
+    </div>
+
+    <div class="flex flex-col items-center gap-2 text-center">
+      <div class="nn-si-wordmark-clip">
+        <div class="nn-si-anim nn-si-wordmark" data-nn-no-translate="1">NewNivaran</div>
+      </div>
+      <div class="nn-si-anim nn-si-accent-rule"></div>
+      <div class="nn-si-anim nn-si-micro">Nanded District • Civic Redressal</div>
+      <div class="nn-si-progress-track" aria-hidden="true">
+        <div class="nn-si-anim nn-si-progress-bar"></div>
+      </div>
+    </div>
+
+    <button id="nn-si-skip" type="button" aria-label="Skip startup intro">
+      <span>Skip</span>
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+    </button>
+  </div>
+
+  <!-- Minimal Top Bar (Intro Page: Zero Home button, clean sticky header matching site alignment) -->
+  <header class="w-full bg-surface-card border-b border-outline sticky top-0 z-50">
+    <div class="mx-auto py-2.5 min-h-[4rem] flex items-center justify-between gap-3 w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="w-11 h-11 rounded-xl bg-white/95 border border-outline shadow-sm flex items-center justify-center p-1 shrink-0"><img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Website Icon" class="nn-brand-logo-img w-full h-full object-contain"/></span>
+        <span class="font-headline text-headline-md text-on-surface whitespace-nowrap">NewNivaran</span>
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-outline shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+          <span class="font-mono text-label-sm text-on-surface-variant">Nanded District • Live 24×7</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 ml-auto">
+        <div id="intro-top-session" class="inline-flex items-center gap-2 empty:hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centerpiece Animated Intro Hero -->
+  <main class="flex-1 w-full mx-auto py-8 sm:py-12 flex flex-col items-center justify-center text-center gap-8 max-w-full px-4 sm:px-6 lg:px-8">
+
+    <!-- Borderless Humanized NIVA Character + Prominent Non-Clickable Wall-Decor Sticker Tagline -->
+    <div class="flex flex-col md:flex-row items-center justify-center gap-8 animate-reveal-1">
+      <button type="button" data-nn-open-niva="chat" title="Chat or Speak with NIVA" class="nn-niva-portrait-frame group focus:outline-none">
+        <canvas id="nn-intro-niva-canvas" data-nn-niva-stage="namaste" data-nn-niva-halo="1" width="240" height="300" class="w-[210px] h-[265px] sm:w-[240px] sm:h-[300px] block"></canvas>
+        <span class="nn-portrait-nameplate"><span data-nn-no-translate="1">NIVA</span> • <span>Civic Guide</span></span>
+      </button>
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-4 max-w-xl">
+        <div id="intro-tagline" class="nn-wall-sticker nn-jago-starburst relative inline-flex items-center justify-center select-none cursor-default">
+          <svg class="nn-sticker-svg" viewBox="0 0 420 136" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nnStickerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="48%" stop-color="#FACC15"/>
+                <stop offset="100%" stop-color="#FB923C"/>
+              </linearGradient>
+            </defs>
+            <path d="M26,42 Q12,24 38,20 Q52,6 76,14 Q98,4 122,12 Q146,3 170,12 Q196,2 222,12 Q248,3 272,12 Q298,4 322,14 Q346,6 364,20 Q392,24 384,42 Q408,52 396,70 Q408,88 384,96 Q390,114 362,116 Q344,130 320,122 Q296,132 272,122 Q246,132 220,122 Q194,132 168,122 Q142,132 118,122 Q92,130 70,120 Q46,128 34,112 Q10,110 22,92 Q4,78 18,62 Q8,48 26,42 Z" fill="#FFFDF7" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M32,46 Q21,30 43,26 Q56,14 78,21 Q100,12 122,19 Q146,11 170,19 Q196,10 222,19 Q248,11 272,19 Q296,12 318,21 Q340,14 356,26 Q380,30 374,46 Q395,55 385,70 Q395,85 374,92 Q378,108 355,109 Q339,121 317,114 Q295,123 272,114 Q246,123 220,114 Q194,123 168,114 Q142,123 118,114 Q95,121 75,112 Q53,119 43,105 Q22,103 31,88 Q16,76 28,63 Q19,51 32,46 Z" fill="url(#nnStickerGrad)" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="7 3.5"/>
+          </svg>
+          <div class="relative z-10 flex flex-col items-center text-center px-10 sm:px-14 py-4 sm:py-5 gap-0.5">
+            <span class="font-headline text-[21px] sm:text-[30px] leading-tight tracking-wide uppercase font-black text-[#7F1D1D] whitespace-nowrap">Jago Nagrik Jago</span>
+            <span class="nn-wall-sticker-sub" data-nn-no-translate="1">जागो नागरिक जागो • Civic Awakening</span>
+          </div>
+        </div>
+        <span class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md border border-primary/20 shadow-sm">
+          AI-Assisted Public Grievance Redressal · Meet NIVA
+        </span>
+      </div>
+    </div>
+
+    <!-- Kinetic Headline -->
+    <div class="flex flex-col items-center gap-3 max-w-3xl animate-reveal-2">
+      <h1 id="intro-title" class="font-headline text-display-lg text-on-surface text-balance">
+        NewNivaran
+      </h1>
+    </div>
+
+    <!-- 3 Clickable Action Cards (Unified Theme & Seamless Merged Boundaries) -->
+    <section class="w-full grid grid-cols-1 md:grid-cols-3 gap-5 animate-reveal-3">
+      <a id="intro-card-add-grievance" href="../02-submit-chat/02_submit_chat.html" class="group bg-surface-card border border-transparent rounded-2xl px-6 py-7 flex flex-col items-center text-center gap-4 shadow-sm hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-state-change">
+        <span class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">mic</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-on-surface">New Grievance</h2>
+        <span class="mt-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm group-hover:bg-primary group-hover:text-on-primary transition-colors">
+          <span>Open New Grievance</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+
+      <a id="intro-card-track-grievance" href="../03-track-ticket/03_track_ticket.html" class="group bg-surface-card border border-transparent rounded-2xl px-6 py-7 flex flex-col items-center text-center gap-4 shadow-sm hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-state-change">
+        <span class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">task_alt</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-on-surface">Track &amp; Confirm</h2>
+        <span class="mt-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm group-hover:bg-primary group-hover:text-on-primary transition-colors">
+          <span>Track Ticket</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+
+      <a id="intro-card-citizen-portal" href="../01-landing/01_landing.html" class="group bg-surface-card border border-transparent rounded-2xl px-6 py-7 flex flex-col items-center text-center gap-4 shadow-sm hover:shadow-lg hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-state-change">
+        <span class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform p-1.5">
+          <img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Portal Icon" class="w-full h-full object-contain"/>
+        </span>
+        <h2 class="font-headline text-headline-md text-on-surface">Enter Citizen Portal</h2>
+        <span class="mt-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm group-hover:bg-primary group-hover:text-on-primary transition-colors">
+          <span>Enter Portal</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Animated Shimmer Progress + Unified Theme Sign-In / Register / Officer Buttons -->
+    <div class="w-full max-w-2xl flex flex-col items-center gap-5 animate-reveal-4">
+      <div class="w-48 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+        <div class="w-1/2 h-full rounded-full bg-primary animate-shimmer"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+        <a id="intro-signin-btn" href="../00-citizen-auth/00_citizen_auth.html" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface-card border border-transparent text-on-surface font-label text-title-md hover:bg-primary hover:text-on-primary shadow-sm hover:-translate-y-0.5 active:scale-[0.98] transition-all">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">person</span>
+          <span>Citizen Sign-In</span>
+        </a>
+        <a id="intro-register-btn" href="../00-citizen-auth/00_citizen_auth.html?mode=register" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface-card border border-transparent text-on-surface font-label text-title-md hover:bg-primary hover:text-on-primary shadow-sm hover:-translate-y-0.5 active:scale-[0.98] transition-all">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">person_add</span>
+          <span>Citizen Register</span>
+        </a>
+        <a id="intro-officer-login-btn" href="../04-officer-login/04_officer_login.html" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface-card border border-transparent text-on-surface font-label text-title-md hover:bg-primary hover:text-on-primary shadow-sm hover:-translate-y-0.5 active:scale-[0.98] transition-all">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">admin_panel_settings</span>
+          <span>Officer Portal Login</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-label-sm text-on-surface-variant">
+        <button id="replay-intro" type="button" class="hover:text-on-surface underline">Replay Intro Animation</button>
+      </div>
+    </div>
+  </main>
+
+  
+
+  
+
+
+
+
+
+
+
+
+<script>
+    (function () {
+      const INTRO_SEEN_KEY = 'nn_startup_intro_seen';
+      const splash = document.getElementById('nn-startup-intro');
+      const skipBtn = document.getElementById('nn-si-skip');
+      const replayBtn = document.getElementById('replay-intro');
+      let exitTimer = null;
+      let doneTimer = null;
+
+      function markIntroSeen() {
+        try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (e) {}
+        document.documentElement.classList.add('nn-intro-seen');
+      }
+
+      function hasSeenIntro() {
+        try { return sessionStorage.getItem(INTRO_SEEN_KEY) === '1'; } catch (e) { return false; }
+      }
+
+      function triggerHeroReveals() {
+        document.querySelectorAll('.animate-reveal-1, .animate-reveal-2, .animate-reveal-3, .animate-reveal-4').forEach((el) => {
+          el.style.animation = 'none';
+          void el.offsetHeight;
+          el.style.animation = '';
+        });
+      }
+
+      function dismissSplash(immediate) {
+        if (!splash) return;
+        if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+        if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
+        markIntroSeen();
+        if (immediate) {
+          splash.classList.remove('is-playing');
+          splash.classList.add('is-exiting', 'is-done');
+          triggerHeroReveals();
+          return;
+        }
+        splash.classList.add('is-exiting');
+        triggerHeroReveals();
+        doneTimer = setTimeout(() => {
+          splash.classList.remove('is-playing');
+          splash.classList.add('is-done');
+        }, 700);
+      }
+
+      function playSplash() {
+        if (!splash) return;
+        if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+        if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
+        markIntroSeen();
+        splash.classList.add('is-playing');
+        splash.classList.remove('is-done', 'is-exiting');
+        const animNodes = splash.querySelectorAll('.nn-si-anim');
+        animNodes.forEach((el) => { el.style.animation = 'none'; });
+        void splash.offsetWidth;
+        animNodes.forEach((el) => { el.style.animation = ''; });
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        exitTimer = setTimeout(() => dismissSplash(false), reduced ? 700 : 4750);
+      }
+
+      if (splash) {
+        if (hasSeenIntro()) {
+          splash.classList.add('is-done');
+        } else {
+          playSplash();
+        }
+        if (skipBtn) skipBtn.addEventListener('click', () => dismissSplash(false));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !splash.classList.contains('is-done')) dismissSplash(false);
+        });
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          playSplash();
+        });
+      }
+    })();
+  </script>
+</body></html>

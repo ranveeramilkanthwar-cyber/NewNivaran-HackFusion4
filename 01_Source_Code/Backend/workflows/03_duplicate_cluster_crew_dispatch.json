@@ -1,0 +1,40 @@
+{
+  "name": "03 - NewNivaran H3 Duplicate Cluster Single Crew Dispatch",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "newnivaran-cluster-dispatch",
+        "responseMode": "responseNode"
+      },
+      "id": "nn-wf03-trigger",
+      "name": "Cluster Confirm Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst ids = Array.isArray(b.linked_grievance_ids) ? b.linked_grievance_ids : [b.grievance_id];\nreturn [{ json: { accepted: true, incident_group_id: b.incident_group_id, dispatched_crew_dept: b.department_id, linked_tickets_notified: ids, zero_silent_drops: true } }];"
+      },
+      "id": "nn-wf03-fanout",
+      "name": "Fan-Out Individual Citizen Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}" },
+      "id": "nn-wf03-resp",
+      "name": "Respond Cluster Dispatch",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 260]
+    }
+  ],
+  "connections": {
+    "Cluster Confirm Trigger": { "main": [[{ "node": "Fan-Out Individual Citizen Updates", "type": "main", "index": 0 }]] },
+    "Fan-Out Individual Citizen Updates": { "main": [[{ "node": "Respond Cluster Dispatch", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

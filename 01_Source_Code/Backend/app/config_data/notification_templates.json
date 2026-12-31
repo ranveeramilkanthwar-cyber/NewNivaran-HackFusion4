@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "dispatch_copy": {
+    "mr": "तुमची तक्रार ({gid}) {dept_name} कडे पाठवण्यात आली आहे आणि {area} येथील '{issue}' कामासाठी वर्क-ऑर्डर जारी झाली आहे (अपेक्षित कालावधी: {sla_days} दिवस). काम पूर्ण झाल्यावर कृपया समाधान नोंदवा; अडचण शिल्लक असल्यास 'तक्रार पुन्हा उघडा (Dispute)' दाबा.",
+    "hi": "आपकी शिकायत ({gid}) {dept_name} को भेज दी गई है और {area} में '{issue}' के समाधान के लिए कार्य-आदेश जारी कर दिया गया है (अपेक्षित समय: {sla_days} दिन)। काम पूरा होने पर कृपया पुष्टि करें; यदि समस्या बनी रहे तो आप कभी भी 'विवाद/पुनः खोलें' चुन सकते हैं।",
+    "hg": "Aapki complaint ({gid}) {dept_name} ko assign ho gayi hai aur {area} mein '{issue}' kaam ke liye work-order issue kar diya gaya hai (target SLA: {sla_days} din). Kaam complete hone par please portal par confirm karein, ya zaroorat ho to Dispute button dabayein.",
+    "mg": "Tumchi complaint ({gid}) {dept_name} la assign zali aahe ani {area} madhe '{issue}' sathi work-order issue kela aahe (target window: {sla_days} divas). Kaam poorna zalyavar krupaya portal var confirm kara, kinwa garaj aslyas Dispute button daba.",
+    "en": "Your grievance ({gid}) has been routed to {dept_name} with a live work order for '{issue}' in {area} (target window: {sla_days} day(s)). Status remains In Progress until field work is verified and confirmed; click Dispute anytime to reopen."
+  },
+  "notifications": {
+    "auto_routed": {
+      "mr": ["तक्रार {gid} — {dept_name} कडे पाठवली", "नमस्कार! {gid} ही तक्रार {dept_name} कडे वर्क-ऑर्डरसह पाठवली आहे (अपेक्षित SLA: {sla_days} दिवस)."],
+      "hi": ["शिकायत {gid} — {dept_name} को भेजी गई", "नमस्ते! शिकायत {gid} कार्य-आदेश के साथ {dept_name} को भेजी गई है (अपेक्षित समय: {sla_days} दिन)।"],
+      "hg": ["Complaint {gid} — {dept_name} ko bhej di gayi", "Namaste! Aapki complaint {gid} work-order ke saath {dept_name} ko dispatch ho chuki hai (SLA: {sla_days} din)."],
+      "mg": ["Complaint {gid} — {dept_name} la pathavli aahe", "Namaskar! Tumchi complaint {gid} work-order sobat {dept_name} kade pathavli aahe (SLA: {sla_days} divas)."],
+      "en": ["Ticket {gid} dispatched to {dept_name}", "Your ticket {gid} has a live work order assigned with {dept_name} (target SLA: {sla_days} days). Track live progress anytime."]
+    },
+    "masked_sensitive": {
+      "mr": ["संरक्षित तक्रार {gid} — अधिकृत अधिकारी तपासणी", "तुमची गोपनीय तक्रार ({gid}) सुरक्षितपणे अधिकृत अधिकाऱ्याकडे सोपवली आहे. तुमची ओळख पूर्णपणे संरक्षित ठेवली आहे."],
+      "hi": ["संरक्षित शिकायत {gid} — अधिकृत अधिकारी समीक्षा", "आपकी गोपनीय शिकायत ({gid}) सुरक्षित रूप से अधिकृत अधिकारी को सौंप दी गई है। आपकी पहचान पूरी तरह सुरक्षित है।"],
+      "hg": ["Protected Report {gid} — Authorized Officer Review", "Aapki confidential report ({gid}) surakshit tarike se authorized officer ke paas bhej di gayi hai. Aapki identity poori tarah masked rahegi."],
+      "mg": ["Protected Report {gid} — Authorized Officer Review", "Tumchi confidential report ({gid}) surakshitpane authorized officer kade pathavli aahe. Tumchi identity poorna masked rahil."],
+      "en": ["Protected Report {gid} — Authorised Officer Review", "Your confidential report ({gid}) is safely in the authorised human review queue with {dept_name}. Your personal identity remains masked."]
+    },
+    "human_review": {
+      "mr": ["तक्रार {gid} — अधिकारी तपासणी सुरू", "तुमची तक्रार ({gid}) {dept_name} च्या अधिकाऱ्यांकडे तपासणीसाठी पाठवली आहे. आम्ही लवकरात लवकर अद्ययावत माहिती देऊ."],
+      "hi": ["शिकायत {gid} — अधिकारी समीक्षा में", "आपकी शिकायत ({gid}) {dept_name} के अधिकारी की समीक्षा में है। प्रगति होते ही आपको सूचना मिलेगी।"],
+      "hg": ["Complaint {gid} — Officer Review Chal Raha Hai", "Aapki complaint ({gid}) {dept_name} ke officer check kar rahe hain taaki kuch miss na ho."],
+      "mg": ["Complaint {gid} — Officer Review Chalu Aahe", "Tumchi complaint ({gid}) {dept_name} che officer tapast aahet. Navin update yetach tumhala kalavle jail."],
+      "en": ["Ticket {gid} in Officer Review — {dept_name}", "An officer at {dept_name} is reviewing your ticket ({gid}) carefully so nothing is missed."]
+    }
+  }
+}

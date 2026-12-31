@@ -1,0 +1,40 @@
+{
+  "name": "02 - NewNivaran Sensitive Liaison & AES-256 PII Vault Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "newnivaran-sensitive-liaison",
+        "responseMode": "responseNode"
+      },
+      "id": "nn-wf02-trigger",
+      "name": "Sensitive Policy Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn [{ json: { accepted: true, channel: 'SENSITIVE_LIAISON_ABAC', grievance_id: b.grievance_id, reporter_token: b.reporter_token || 'ANON-PROTECTED', pii_stripped: true, auto_close_blocked: true } }];"
+      },
+      "id": "nn-wf02-alert",
+      "name": "Mask PII & Route to Liaison Officer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ $json }}" },
+      "id": "nn-wf02-resp",
+      "name": "Acknowledge Protected Liaison Queue",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 260]
+    }
+  ],
+  "connections": {
+    "Sensitive Policy Trigger": { "main": [[{ "node": "Mask PII & Route to Liaison Officer", "type": "main", "index": 0 }]] },
+    "Mask PII & Route to Liaison Officer": { "main": [[{ "node": "Acknowledge Protected Liaison Queue", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

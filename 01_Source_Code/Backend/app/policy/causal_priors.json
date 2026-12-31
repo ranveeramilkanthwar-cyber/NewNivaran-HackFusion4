@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "burst_collapse_window_hours": 72,
+  "min_distinct_episodes": 2,
+  "min_inter_episode_days": 21,
+  "priors": [
+    {
+      "prior_id": "subsurface_water_main_fatigue",
+      "title": "Subsurface Water Main Fatigue & Soil Washout",
+      "related_categories": ["C003", "C004", "C032", "C042", "C001", "C002", "C008", "C033"],
+      "preferred_inspection_depts": ["D022", "D021", "D002", "D001"],
+      "hypothesis": "Repeated post-repair water leaks and adjacent road/drainage failures in the same locality suggest a chronically weakened underground distribution main or joint fatigue.",
+      "uncertainty": "Surface civic reports cannot directly measure buried pipe wall thickness, soil moisture pressure, or seasonal groundwater shifts; physical acoustic leak detection and pressure testing are required before full main replacement.",
+      "proposed_action": "Schedule joint Water Operations + Road Inspection preventive acoustic pressure test and valve-chamber audit."
+    },
+    {
+      "prior_id": "stormwater_drainage_erosion",
+      "title": "Undersized Stormwater Culvert & Drainage Blockage",
+      "related_categories": ["C008", "C033", "C041", "C043", "C007", "C001"],
+      "preferred_inspection_depts": ["D023", "D021", "D003", "D001"],
+      "hypothesis": "Recurring drainage overflows followed by road or manhole failures point to chronic silt accumulation or an undersized stormwater culvert section.",
+      "uncertainty": "Complaint clusters may also be amplified by episodic monsoon rainfall peaks or unscheduled private construction debris dumping; CCTV culvert inspection is needed to confirm structural defect.",
+      "proposed_action": "Conduct preventive desilting survey and structural culvert capacity inspection."
+    },
+    {
+      "prior_id": "electrical_feeder_instability",
+      "title": "Feeder Transformer / Streetlight Circuit Instability",
+      "related_categories": ["C005", "C006", "C038"],
+      "preferred_inspection_depts": ["D006", "D028"],
+      "hypothesis": "Repeated streetlight outages, voltage faults, or traffic-signal interruptions across multiple months indicate recurring feeder-box insulation or load-balancing failure.",
+      "uncertainty": "External grid trips or localized cable damage cannot be ruled out from citizen reports alone; thermal load-imaging at the local feeder pillar is advised.",
+      "proposed_action": "Assign Electrical preventive thermographic load audit on the locality feeder circuit."
+    },
+    {
+      "prior_id": "generic_chronic_service_gap",
+      "title": "Recurring Systemic Service Bottleneck",
+      "related_categories": ["*"],
+      "preferred_inspection_depts": ["D020"],
+      "hypothesis": "Multiple separated post-repair episodes of the same category in one locality indicate that temporary patch fixes are not addressing the underlying operational or infrastructure root cause.",
+      "uncertainty": "Citizen reports reflect observable symptoms rather than internal maintenance logs; field root-cause audit is required to verify whether contractor workmanship, asset age, or staffing schedules drive recurrence.",
+      "proposed_action": "Initiate a District Coordination preventive field audit and contractor quality review."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+version: "3.9"
+
+services:
+  newnivaran-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: newnivaran-api
+    ports:
+      - "8000:8000"
+    environment:
+      SCALE_MODE: cluster
+      APP_ENV: production
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-change-me-in-production-32-chars}
+      DATABASE_URL: postgresql+asyncpg://newnivaran:newnivaran@postgres:5432/newnivaran
+      REDIS_URL: redis://redis:6379/0
+      VECTOR_DB_MODE: hybrid
+      QDRANT_URL: http://qdrant:6333
+      WEBHOOK_BASE_URL: http://n8n:5678/webhook/newnivaran-work-order
+      WEBHOOK_ALLOWED_HOSTS: n8n,webhook.site,localhost,127.0.0.1,hooks.slack.com
+      DATASET_DIR: /data/hackfusion_assets
+      FRONTEND_DIR: /data/hackfusion_assets/Frontend/stitch_newnivaran_ai_grievance_redressal
+      CATEGORIES_CSV: /data/hackfusion_assets/grievance_category_master.csv
+      DEPARTMENTS_CSV: /data/hackfusion_assets/department_directory.csv
+      HISTORY_CSV: /data/hackfusion_assets/mock_grievance_history.csv
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes:
+      - ..:/data/hackfusion_assets:ro
+      - newnivaran_uploads:/app/uploads
+      - newnivaran_artifacts:/app/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: newnivaran-postgres
+    environment:
+      POSTGRES_USER: newnivaran
+      POSTGRES_PASSWORD: newnivaran
+      POSTGRES_DB: newnivaran
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newnivaran"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: newnivaran-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: newnivaran-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: newnivaran-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      GENERIC_TIMEZONE: Asia/Kolkata
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  n8n_data:
+  newnivaran_uploads:
+  newnivaran_artifacts:

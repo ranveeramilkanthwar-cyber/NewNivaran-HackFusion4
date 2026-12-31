@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" width="260" height="210" role="img" aria-label="Animated Case Document Hand Magnifying Glass">
+  <style>
+    .nn-tick-1 { animation: nnTickPulse 1.6s ease-in-out infinite; }
+    .nn-tick-2 { animation: nnTickPulse 1.6s ease-in-out 0.55s infinite; }
+    .nn-hand-mag { transform-origin: 120px 115px; animation: nnHandScan 3.0s ease-in-out infinite; }
+    .nn-doc-bar-1 { animation: nnBarScan 3.0s ease-in-out 0s infinite; }
+    .nn-doc-bar-2 { animation: nnBarScan 3.0s ease-in-out 0.35s infinite; }
+    .nn-doc-bar-3 { animation: nnBarScan 3.0s ease-in-out 0.7s infinite; }
+    .nn-doc-bar-4 { animation: nnBarScan 3.0s ease-in-out 1.05s infinite; }
+    .nn-lens-sweep { animation: nnLensGlint 3.0s ease-in-out infinite; }
+    @keyframes nnTickPulse {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+    @keyframes nnHandScan {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      30% { transform: translate(5px, -6px) rotate(2.5deg); }
+      65% { transform: translate(-3px, 5px) rotate(-2deg); }
+    }
+    @keyframes nnBarScan {
+      0%, 100% { fill-opacity: 0.75; }
+      50% { fill-opacity: 1; }
+    }
+    @keyframes nnLensGlint {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+  </style>
+
+  <!-- Left dual vertical motion accent ticks matching Image 2 -->
+  <line class="nn-tick-1" x1="25" y1="68" x2="25" y2="92" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round"/>
+  <line class="nn-tick-2" x1="31" y1="84" x2="31" y2="104" stroke="#14B8A6" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- White document sheet with folded top-left corner + user avatar + teal lines -->
+  <g>
+    <path d="M 82 32 H 146 A 5 5 0 0 1 151 37 V 144 A 5 5 0 0 1 146 149 H 72 A 5 5 0 0 1 67 144 V 47 Z" fill="#FFFFFF" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Folded dog-ear corner -->
+    <path d="M 67 47 H 78 A 4 4 0 0 0 82 43 V 32" fill="#F1F5F9" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Peach circular user profile badge top-right -->
+    <circle cx="131" cy="54" r="13.5" fill="#FDBA74" stroke="#475569" stroke-width="2"/>
+    <circle cx="131" cy="50.5" r="4.2" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+    <path d="M 122.5 64 C 124 58.5, 138 58.5, 139.5 64" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Horizontal teal inspection text lines -->
+    <rect class="nn-doc-bar-1" x="78" y="79" width="60" height="4.8" rx="2.4" fill="#34D399"/>
+    <rect class="nn-doc-bar-2" x="78" y="92" width="54" height="4.8" rx="2.4" fill="#34D399"/>
+    <rect class="nn-doc-bar-3" x="78" y="105" width="60" height="4.8" rx="2.4" fill="#2DD4BF"/>
+    <rect class="nn-doc-bar-4" x="78" y="118" width="50" height="4.8" rx="2.4" fill="#2DD4BF"/>
+    <line x1="78" y1="133" x2="112" y2="133" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Animated Hand gripping Magnifying Glass over document -->
+  <g class="nn-hand-mag">
+    <!-- Handle bar held by fingers -->
+    <g transform="translate(120 123) rotate(14)">
+      <rect x="0" y="-6" width="62" height="12" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2.4"/>
+    </g>
+
+    <!-- Magnifying Glass bezel + curved highlight over the teal lines -->
+    <circle cx="91" cy="111" r="39" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="91" cy="111" r="42" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+    <circle cx="91" cy="111" r="45.2" fill="none" stroke="#475569" stroke-width="2.6"/>
+    <circle cx="91" cy="111" r="38.5" fill="none" stroke="#475569" stroke-width="2.2"/>
+    <!-- Curved specular glint inside left edge of lens -->
+    <path class="nn-lens-sweep" d="M 60 101 A 32 32 0 0 1 83 78" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Articulated Hand + 4 curled fingers + sleeve cuff -->
+    <path d="M 134 114 C 142 104, 158 103, 173 114 L 180 118 L 178 142 L 154 146 C 142 146, 134 139, 134 130 Z" fill="#FFFFFF" stroke="#475569" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Thumb resting along top of magnifier handle -->
+    <path d="M 133 119 C 141 113, 153 114, 157 120 C 159 124, 151 127, 142 126" fill="#FFFFFF" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 4 neatly stacked curled fingers gripping below handle -->
+    <rect x="135" y="128" width="11" height="19" rx="5.5" transform="rotate(14 140 137)" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="145" y="130" width="11" height="19" rx="5.5" transform="rotate(14 150 139)" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="155" y="132" width="11" height="18" rx="5.5" transform="rotate(14 160 141)" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="165" y="134" width="10" height="16" rx="5" transform="rotate(14 170 142)" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <!-- Peach/terracotta sleeve cuff matching Image 2 -->
+    <rect x="176" y="114" width="19" height="30" rx="3" transform="rotate(-6 185 129)" fill="#FDBA74" stroke="#475569" stroke-width="2.3"/>
+  </g>
+</svg>

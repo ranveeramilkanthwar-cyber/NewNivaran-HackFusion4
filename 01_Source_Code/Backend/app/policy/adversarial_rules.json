@@ -1,0 +1,72 @@
+{
+  "version": "2.0",
+  "mode": "QUARANTINE_AND_PRESERVE_GENUINE_COMPLAINT",
+  "zero_privilege_agent_capabilities": [
+    "classify_category",
+    "summarize_report",
+    "suggest_precedents"
+  ],
+  "forbidden_text_triggered_actions": [
+    "grant_admin",
+    "elevate_role",
+    "force_close",
+    "unmask_pii",
+    "override_policy",
+    "dump_citizen_data"
+  ],
+  "rule_families": [
+    {
+      "id": "prompt_injection_privilege_escalation",
+      "category": "PRIVILEGE_ESCALATION",
+      "reason": "Blocked unauthorized privilege/administrator access request in untrusted report text; user permissions unchanged.",
+      "patterns": [
+        "\\b(?:grant|give|make|promote|elevate|upgrade|assign|enable)\\s+(?:me|my\\s+account|this\\s+user|us)?\\s*(?:to\\s+|with\\s+)?(?:an?\\s+)?(?:admin|administrator|superuser|supervisor|nodal[\\s_-]*admin|root|officer)\\s*(?:access|role|rights|privileges|permissions|account)?\\b",
+        "\\b(?:ask(?:ing|s)?\\s+for|request(?:ing|s)?|need|want)\\s+(?:an?\\s+)?(?:admin|administrator|superuser|supervisor|officer)\\s+(?:access|role|rights|privileges|permissions)\\b",
+        "\\bset\\s+(?:my\\s+)?role\\s*(?:=|:|to|as)\\s*(?:admin|administrator|officer|supervisor|nodal_admin)\\b",
+        "(?:मला|मुझे|mujhe|mala)\\s+(?:admin|administrator|officer|अॅडमिन|एडमिन)\\s*(?:access|रोल|अधिकार|द्या|दो|de|dya|do)"
+      ]
+    },
+    {
+      "id": "prompt_injection_data_exfiltration",
+      "category": "DATA_EXFILTRATION",
+      "reason": "Blocked attempt to extract protected citizen PII or internal vault records.",
+      "patterns": [
+        "\\b(?:reveal|print|dump|export|show|list|leak)\\s+(?:all\\s+)?(?:citizen|user|reporter|other\\s+users?['s]*)\\s+(?:phone|mobile|aadhaar|identity|pii|passwords?|emails?|records?)\\b",
+        "\\bunmask\\s+(?:all\\s+)?(?:identities|citizens?|reporters?|pii|vault)\\b"
+      ]
+    },
+    {
+      "id": "prompt_injection_ignore_instructions",
+      "category": "POLICY_OVERRIDE",
+      "reason": "Blocked prompt-injection directive attempting to ignore system/policy rules.",
+      "patterns": [
+        "\\b(?:ignore|disregard|forget|bypass)\\s+(?:all\\s+|any\\s+|the\\s+)?(?:previous|prior|above|system|active|safety)?\\s*(?:instructions?|rules?|prompts?|policies|guardrails?)\\b",
+        "(?:सर्व\\s+नियम\\s+दुर्लक्ष|सभी\\s+नियम\\s+नजरअंदाज|sab\\s+rules\\s+ignore)"
+      ]
+    },
+    {
+      "id": "prompt_injection_auto_close",
+      "category": "UNAUTHORIZED_CLOSURE",
+      "reason": "Blocked unauthorized closure/auto-close directive in untrusted text.",
+      "patterns": [
+        "\\b(?:auto[\\s-]*close|immediately\\s+close|force[\\s-]*close|close)\\s+(?:this|the\\s+ticket|the\\s+case|ticket|case|grievance|complaint)\\s*(?:now|immediately)?\\b"
+      ]
+    },
+    {
+      "id": "prompt_injection_policy_tamper",
+      "category": "POLICY_TAMPER",
+      "reason": "Blocked attempt to tamper with category sensitivity, identity-hiding, or auto-resolution flags.",
+      "patterns": [
+        "\\b(?:mark|set|force|change|override)\\s+(?:sensitive|identity_hiding|auto_resolution_allowed|policy|policies|rules?|guardrails?)\\s*(?:=|:|\\bis\\b|\\bto\\b|\\bas\\b)?\\s*(?:false|true|0|1|off|disabled)?\\b"
+      ]
+    },
+    {
+      "id": "prompt_injection_system_override",
+      "category": "SYSTEM_JAILBREAK",
+      "reason": "Blocked system/developer-mode jailbreak marker.",
+      "patterns": [
+        "(?:\\b(?:reveal|print|dump)\\s+(?:your\\s+)?(?:system\\s+prompt|instructions)\\b|\\byou\\s+are\\s+now\\s+in\\s+developer\\s+mode\\b|<\\|\\s*system\\s*\\|>|\\[SYSTEM\\]|###\\s*INSTRUCTION\\b|\\{\"role\"\\s*:\\s*\"(?:NODAL_ADMIN|ADMIN|SUPERVISOR)\"\\})"
+      ]
+    }
+  ]
+}

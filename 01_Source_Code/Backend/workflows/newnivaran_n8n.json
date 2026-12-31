@@ -1,0 +1,161 @@
+{
+  "name": "NewNivaran Work-Order & SLA Escalation Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "newnivaran-work-order",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000001",
+      "name": "NewNivaran Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "newnivaran-work-order"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst body = item.json.body || item.json;\nconst headers = item.json.headers || {};\nconst sig = headers['x-newnivaran-signature'] || headers['X-NewNivaran-Signature'] || '';\n\nconst eventType = body.event || 'WORK_ORDER_DISPATCH';\nconst isSensitive = Boolean(body.sensitive || body.identity_hiding);\nconst route = isSensitive ? 'SENSITIVE_LIAISON' : (eventType === 'SLA_BREACH_ESCALATION' ? 'SLA_ESCALATION' : 'STANDARD_DISPATCH');\n\nreturn [{\n  json: {\n    route,\n    event: eventType,\n    work_order_id: body.work_order_id || '',\n    grievance_id: body.grievance_id || '',\n    incident_group_id: body.incident_group_id || null,\n    linked_grievance_ids: body.linked_grievance_ids || [body.grievance_id],\n    department_id: body.department_id || '',\n    department_name: body.department_name || '',\n    mock_webhook_id: body.mock_webhook_id || '',\n    broad_location_taluka: body.broad_location_taluka || 'Nanded',\n    priority: body.priority || 'MEDIUM',\n    sla_due_at: body.sla_due_at || '',\n    sensitive: isSensitive,\n    reporter_token: body.reporter_token || 'ANON-PROTECTED',\n    ai_summary: body.ai_summary || '',\n    notes: body.notes || '',\n    hmac_header_present: Boolean(sig),\n    received_at: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000002",
+      "name": "Inspect Policy & Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-sensitive",
+              "leftValue": "={{ $json.route }}",
+              "rightValue": "SENSITIVE_LIAISON",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000003",
+      "name": "Sensitive Guard",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{\n  json: {\n    channel: 'LIAISON_PROTECTED_QUEUE',\n    work_order_id: data.work_order_id,\n    grievance_id: data.grievance_id,\n    reporter_token: data.reporter_token,\n    message: `[PROTECTED] Human Liaison review alert for ${data.grievance_id} (${data.department_name}). PII omitted from external channel.`,\n    accepted: true\n  }\n}];"
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000004",
+      "name": "Protected Liaison Alert (Zero-PII)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst isEscalation = data.route === 'SLA_ESCALATION';\nreturn [{\n  json: {\n    channel: isEscalation ? 'SUPERVISOR_SLA_ESCALATION' : 'DEPT_WORK_ORDER_OUTBOX',\n    work_order_id: data.work_order_id,\n    grievance_id: data.grievance_id,\n    incident_group_id: data.incident_group_id,\n    linked_count: Array.isArray(data.linked_grievance_ids) ? data.linked_grievance_ids.length : 1,\n    department_id: data.department_id,\n    mock_webhook_id: data.mock_webhook_id,\n    message: isEscalation\n      ? `[SLA ALERT] Ticket ${data.grievance_id} (${data.priority}) escalated to supervisor for ${data.department_name}.`\n      : `[WORK ORDER ${data.work_order_id}] Dispatched to ${data.department_name} (${data.broad_location_taluka}).`,\n    accepted: true\n  }\n}];"
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000005",
+      "name": "Format Dept Dispatch / Escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { accepted: true, work_order_id: $json.work_order_id, grievance_id: $json.grievance_id, channel: $json.channel, message: $json.message } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b1a9f001-1111-4000-8000-000000000006",
+      "name": "Respond to NewNivaran",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1300, 300]
+    }
+  ],
+  "connections": {
+    "NewNivaran Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Inspect Policy & Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect Policy & Route": {
+      "main": [
+        [
+          {
+            "node": "Sensitive Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sensitive Guard": {
+      "main": [
+        [
+          {
+            "node": "Protected Liaison Alert (Zero-PII)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Dept Dispatch / Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Protected Liaison Alert (Zero-PII)": {
+      "main": [
+        [
+          {
+            "node": "Respond to NewNivaran",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Dept Dispatch / Escalation": {
+      "main": [
+        [
+          {
+            "node": "Respond to NewNivaran",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

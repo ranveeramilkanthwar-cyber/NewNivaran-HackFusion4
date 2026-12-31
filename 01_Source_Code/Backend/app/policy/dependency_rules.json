@@ -1,0 +1,104 @@
+{
+  "version": "1.0",
+  "templates": [
+    {
+      "template_id": "burst_pipe_road_streetlight",
+      "title": "Burst Water Pipe Damaging Road & Streetlight",
+      "match_groups": [
+        ["pipe", "burst", "water leak", "pipeline", "water main"],
+        ["road", "pothole", "asphalt", "pavement", "street"],
+        ["streetlight", "street light", "light pole", "electric", "lamp"]
+      ],
+      "min_groups_matched": 2,
+      "tasks": [
+        {
+          "code": "T1",
+          "preferred_departments": ["D022", "D002"],
+          "title": "Repair burst water pipeline & stop subsurface leak",
+          "depends_on": [],
+          "sla_days": 2,
+          "required": true
+        },
+        {
+          "code": "T2",
+          "preferred_departments": ["D006"],
+          "title": "Inspect & isolate damaged streetlight wiring (parallel)",
+          "depends_on": [],
+          "sla_days": 2,
+          "required": true
+        },
+        {
+          "code": "T3",
+          "preferred_departments": ["D021", "D001"],
+          "title": "Backfill & restore damaged road surface (waits for pipe fix)",
+          "depends_on": ["T1"],
+          "sla_days": 3,
+          "required": true
+        }
+      ]
+    },
+    {
+      "template_id": "fallen_tree_wire_road",
+      "title": "Fallen Tree Blocking Road & Live Power Line",
+      "match_groups": [
+        ["tree", "branch", "fallen tree"],
+        ["wire", "live wire", "electric", "power", "pole"],
+        ["road", "blocked", "traffic", "highway"]
+      ],
+      "min_groups_matched": 2,
+      "tasks": [
+        {
+          "code": "T1",
+          "preferred_departments": ["D006"],
+          "title": "De-energize & secure damaged power line",
+          "depends_on": [],
+          "sla_days": 1,
+          "required": true
+        },
+        {
+          "code": "T2",
+          "preferred_departments": ["D024", "D003"],
+          "title": "Clear fallen tree trunk & branches (waits for power isolation)",
+          "depends_on": ["T1"],
+          "sla_days": 2,
+          "required": true
+        },
+        {
+          "code": "T3",
+          "preferred_departments": ["D021", "D001"],
+          "title": "Inspect road shoulder & clear debris (waits for tree clearance)",
+          "depends_on": ["T2"],
+          "sla_days": 2,
+          "required": true
+        }
+      ]
+    },
+    {
+      "template_id": "sewer_overflow_road_subsidence",
+      "title": "Overflowing Sewer Causing Road Subsidence",
+      "match_groups": [
+        ["sewer", "drain", "drainage", "manhole", "gutter"],
+        ["road", "cave-in", "pothole", "collapsed", "subsidence"]
+      ],
+      "min_groups_matched": 2,
+      "tasks": [
+        {
+          "code": "T1",
+          "preferred_departments": ["D023", "D003"],
+          "title": "Desilt sewer line & repair manhole structure",
+          "depends_on": [],
+          "sla_days": 2,
+          "required": true
+        },
+        {
+          "code": "T2",
+          "preferred_departments": ["D021", "D001"],
+          "title": "Compact soil & resurface collapsed road patch (waits for sewer fix)",
+          "depends_on": ["T1"],
+          "sla_days": 3,
+          "required": true
+        }
+      ]
+    }
+  ]
+}

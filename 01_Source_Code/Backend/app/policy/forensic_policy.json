@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "ai_can_prove_repair_alone": false,
+  "dhash_duplicate_max_hamming": 6,
+  "phash_duplicate_max_hamming": 8,
+  "crop_tile_grid": 3,
+  "crop_tile_match_threshold": 0.88,
+  "gps_match_max_km": 3.5,
+  "gps_suspicious_min_km": 10.0,
+  "min_laplacian_sharpness": 38.0,
+  "min_brightness_mean": 22.0,
+  "max_brightness_mean": 245.0,
+  "missing_metadata_policy": "UNCERTAIN_REQUEST_MORE_EVIDENCE_NEVER_ACCUSE_FRAUD"
+}

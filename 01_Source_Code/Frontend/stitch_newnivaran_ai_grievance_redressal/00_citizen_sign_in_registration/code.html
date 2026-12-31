@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewNivaran — Citizen Sign-In &amp; Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A8F83',
+        'on-primary': '#161616',
+        'primary-highlight': '#2A9D8F',
+        'primary-container': '#E8F6F4',
+        'on-primary-container': '#003732',
+        'surface': '#F7FAF9',
+        'on-surface': '#0F292E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F292E',
+        'surface-variant': '#EDF2F0',
+        'on-surface-variant': '#526B70',
+        'outline': '#E2ECE9',
+        'outline-strong': '#BCC9C6',
+        'urgent': '#E76F51',
+        'on-urgent': '#2C2C2C',
+        'urgent-container': '#FDF0ED',
+        'on-urgent-container': '#591D03',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-accent': '#E9C46A',
+        'warning-container': '#FEF7E6',
+        'on-warning-container': '#593300',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#003726',
+        'dark-slate': '#0F292E',
+        'on-dark-slate': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'indic': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'indic-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <style>/* NewNivaran Glassmorphism & Interactive Motion Theme */
+:root {
+  --nn-accent: #0D968A;
+  --nn-accent-soft: #E8F6F4;
+  --nn-glass-alpha: 0.78;
+  --nn-glass-blur: 18px;
+  --nn-btn-radius: 0.75rem;
+}
+
+/* Frosted Glass Surfaces */
+.bg-surface-card {
+  background-color: rgba(255, 255, 255, var(--nn-glass-alpha)) !important;
+  backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nn-glass-blur)) saturate(160%);
+  box-shadow: 0 8px 30px rgba(15, 41, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+article.bg-surface-card:hover,
+section.bg-surface-card:hover {
+  box-shadow: 0 14px 38px rgba(10, 143, 131, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glass Header & Sidebar */
+header.sticky,
+aside#officer-sidebar {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* Dynamic Accent Overrides */
+.bg-primary {
+  background-color: var(--nn-accent) !important;
+}
+.bg-primary-container {
+  background-color: var(--nn-accent-soft) !important;
+}
+.border-primary {
+  border-color: var(--nn-accent) !important;
+}
+
+/* Button & Interactive Micro-animations */
+a[class*="rounded-"],
+button[class*="rounded-"] {
+  border-radius: var(--nn-btn-radius);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+a:hover .material-symbols-outlined,
+button:hover .material-symbols-outlined {
+  transform: scale(1.12) translateY(-1px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Scale Performance: Edge-fast rendering for millions of concurrent users */
+main > section,
+main > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* Senior Citizen & Adult Accessibility Mode (A+ Large Text & High Contrast) */
+body.nn-senior-mode {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.nn-senior-mode .text-body-md,
+body.nn-senior-mode .text-body-lg,
+body.nn-senior-mode p,
+body.nn-senior-mode td {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+body.nn-senior-mode .text-label-sm {
+  font-size: 0.9375rem !important;
+}
+body.nn-senior-mode .text-on-surface-variant {
+  color: #2C4347 !important;
+}
+body.nn-senior-mode .border-outline {
+  border-color: #96ABA6 !important;
+}
+body.nn-senior-mode a[class*="rounded-"],
+body.nn-senior-mode button[class*="rounded-"],
+body.nn-senior-mode input,
+body.nn-senior-mode select {
+  min-height: 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-surface-card,
+  a[class*="rounded-"],
+  button[class*="rounded-"],
+  a:hover .material-symbols-outlined,
+  button:hover .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col relative overflow-x-hidden pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Ambient Background Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-primary-container/70 blur-3xl animate-float-slow"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-warning-container/40 blur-3xl animate-float-slow"></div>
+  </div>
+
+  <!-- Citizen Header (Single Fixed Row: Back + Home + Logo + 5 Languages) -->
+  <header class="sticky top-0 z-50 bg-surface-card/95 backdrop-blur border-b border-outline">
+    <div class="mx-auto py-2.5 min-h-[4rem] flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full max-w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.history.back()" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Go back" title="Back">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <a href="../01-landing/01_landing.html" class="flex items-center gap-2.5 ml-1">
+          <span class="w-11 h-11 rounded-xl bg-white/95 border border-outline shadow-sm flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-110"><img src="/static/icons/magnifier_case_hand.svg?v=20261227n" alt="NewNivaran Website Icon" class="nn-brand-logo-img w-full h-full object-contain"/></span>
+          <div>
+            <span class="font-headline text-title-md text-on-surface block">NewNivaran</span>
+            <span class="text-label-sm text-on-surface-variant hidden sm:block">Citizen Portal • Nanded District</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <a href="../01-landing/01_landing.html" class="p-2 rounded-xl border border-outline bg-surface text-on-surface hover:border-primary shrink-0" aria-label="Home" title="Home">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full mx-auto py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-full px-4 sm:px-6 lg:px-8">
+
+    <!-- Left Column: Senior-Friendly Guidance & High-Scale Trust -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">accessibility_new</span>
+        <span>Designed for Senior Citizens &amp; Families</span>
+      </div>
+
+      <h1 id="auth-heading" class="font-headline text-headline-lg text-on-surface text-balance">
+        Citizen Sign-In &amp; Registration
+      </h1>
+      <p id="auth-sub" class="text-body-lg text-on-surface-variant">
+        Sign in securely with your 10-digit mobile number and password, or register a free encrypted citizen profile.
+      </p>
+
+      <div class="bg-surface-card border border-outline rounded-2xl p-5 flex flex-col gap-4">
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">elderly</span>
+          </span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Senior Citizen Priority (60+)</h2>
+            <p class="text-body-md text-on-surface-variant">Enable larger text and priority SLA routing for elderly citizens with one tap.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-xl bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Built for Millions Simultaneously</h2>
+            <p class="text-body-md text-on-surface-variant">High-concurrency edge delivery &amp; encrypted vaults protect citizen records even during peak district drives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Glassmorphic Sign-In / Register Card -->
+    <section class="lg:col-span-7 bg-surface-card border border-outline rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-2 p-1.5 rounded-xl bg-surface-variant border border-outline gap-1">
+        <button id="mode-signin" type="button" class="py-3 px-4 rounded-lg bg-surface-card text-on-surface font-label text-label-lg shadow-sm">Sign In</button>
+        <button id="mode-register" type="button" class="py-3 px-4 rounded-lg text-on-surface-variant font-label text-label-lg hover:text-on-surface">New Citizen Register</button>
+      </div>
+
+      <!-- Sign In Panel -->
+      <div id="panel-signin" class="flex flex-col gap-5">
+        <label class="flex flex-col gap-2">
+          <span class="font-label text-label-lg text-on-surface">Mobile Number (10 digits)</span>
+          <div class="flex items-center gap-2.5">
+            <span class="px-4 py-3.5 rounded-xl border border-outline bg-surface font-mono text-title-md text-on-surface-variant shrink-0">+91</span>
+            <input id="citizen-signin-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required class="min-w-[14ch] w-full flex-1 px-4 py-3.5 rounded-xl border border-outline bg-surface text-title-md tracking-[0.14em] text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-2">
+          <span class="font-label text-label-lg text-on-surface">Password</span>
+          <input id="citizen-signin-password" type="password" placeholder="Enter your account password" required class="w-full px-4 py-3 rounded-xl border border-outline bg-surface text-body-lg text-on-surface focus:border-primary focus:ring-primary">
+        </label>
+
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-primary-container/60 border border-outline cursor-pointer">
+          <input id="senior-signin-check" type="checkbox" class="w-5 h-5 rounded border-outline-strong text-primary focus:ring-primary">
+          <span class="text-body-md text-on-surface font-medium">Enable Senior Citizen Large Text Mode (60+)</span>
+        </label>
+
+        <button id="citizen-signin-submit" type="button" class="w-full py-3.5 px-6 rounded-xl bg-primary text-on-primary font-label text-title-md hover:bg-primary-highlight inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+          <span>Sign In &amp; Open My Grievances</span>
+        </button>
+      </div>
+
+      <!-- Register Panel -->
+      <div id="panel-register" class="hidden flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Full Name</span>
+          <input id="citizen-reg-name" type="text" placeholder="Enter your full name" required class="w-full px-4 py-3 rounded-xl border border-outline bg-surface text-body-lg text-on-surface">
+        </label>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="citizen-reg-phone" class="font-label text-label-lg text-on-surface">Indian Mobile Number (+91)</label>
+          <div class="flex items-center gap-2.5">
+            <span class="px-4 py-3.5 rounded-xl border border-outline bg-surface font-mono text-title-md text-on-surface-variant shrink-0">+91</span>
+            <input id="citizen-reg-phone" type="tel" inputmode="numeric" size="14" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit (starts 6-9)" required class="min-w-[16ch] w-full flex-1 px-4 py-3.5 rounded-xl border border-outline bg-surface text-title-md tracking-[0.16em] text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <span id="citizen-reg-phone-hint" class="hidden text-label-sm text-on-surface-variant"></span>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Create Password (min 6 characters)</span>
+          <input id="citizen-reg-password" type="password" minlength="6" placeholder="Create a secure password" required class="px-4 py-3 rounded-xl border border-outline bg-surface text-body-lg text-on-surface">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Taluka / Block</span>
+            <select id="citizen-reg-taluka" class="px-4 py-3 rounded-xl border border-outline bg-surface text-body-lg text-on-surface">
+              <option value="Nanded">Nanded</option>
+              <option value="Ardhapur">Ardhapur</option>
+              <option value="Mudkhed">Mudkhed</option>
+              <option value="Bhokar">Bhokar</option>
+              <option value="Biloli">Biloli</option>
+              <option value="Degloor">Degloor</option>
+              <option value="Kandhar">Kandhar</option>
+              <option value="Loha">Loha</option>
+              <option value="Naigaon">Naigaon</option>
+              <option value="Hadgaon">Hadgaon</option>
+              <option value="Kinwat">Kinwat</option>
+              <option value="Mahur">Mahur</option>
+              <option value="Dharmabad">Dharmabad</option>
+              <option value="Umri">Umri</option>
+              <option value="Himayatnagar">Himayatnagar</option>
+              <option value="Mukhed">Mukhed</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Preferred Language</span>
+            <select id="citizen-reg-lang" class="px-4 py-3 rounded-xl border border-outline bg-surface text-body-lg text-on-surface">
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="hg">Hinglish (Hindi + English)</option>
+              <option value="mg">Minglish (Marathi + English)</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-primary-container/60 border border-outline cursor-pointer">
+          <input id="senior-reg-check" type="checkbox" class="w-5 h-5 rounded border-outline-strong text-primary focus:ring-primary">
+          <span class="text-body-md text-on-surface font-medium">I am a Senior Citizen (60+) — Enable Large Text &amp; Priority Support</span>
+        </label>
+
+        <!-- Phone OTP Authentication Box (Last step before account creation) -->
+        <div id="citizen-reg-otp-card" class="flex flex-col gap-2.5 p-4 rounded-xl bg-primary-container/50 border border-primary/40">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">sms</span>
+              <span>Mobile OTP Authentication</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="citizen-reg-otp-status" class="px-2.5 py-0.5 rounded-full text-label-sm font-mono bg-warning-container text-on-warning-container">Pending OTP</span>
+              <button id="citizen-reg-send-otp" type="button" class="px-3.5 py-2 rounded-xl bg-primary-container border border-primary/40 text-on-primary-container font-label text-label-sm hover:bg-primary hover:text-on-primary whitespace-nowrap shrink-0">Send OTP</button>
+            </div>
+          </div>
+          <div id="citizen-reg-otp-row" class="hidden flex-col gap-2.5 pt-1">
+            <div id="citizen-reg-otp-preview" class="hidden px-3 py-2 rounded-lg bg-surface-card border border-outline text-label-sm font-mono text-on-surface"></div>
+            <div id="citizen-reg-otp-timer" class="hidden text-label-sm font-mono text-on-surface-variant"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="citizen-reg-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" class="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl border border-outline bg-surface font-mono text-body-lg text-on-surface tracking-widest">
+              <button id="citizen-reg-verify-otp" type="button" class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label text-label-lg hover:bg-primary-highlight shrink-0">Verify Mobile OTP</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="citizen-reg-submit" type="button" class="w-full py-3.5 px-6 rounded-xl bg-primary text-on-primary font-label text-title-md hover:bg-primary-highlight inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+          <span>Create Free Citizen Account</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    const modeSignin = document.getElementById('mode-signin');
+    const modeRegister = document.getElementById('mode-register');
+    const panelSignin = document.getElementById('panel-signin');
+    const panelRegister = document.getElementById('panel-register');
+    if (modeSignin && modeRegister && panelSignin && panelRegister) {
+      modeSignin.addEventListener('click', () => {
+        panelSignin.classList.replace('hidden', 'flex');
+        panelRegister.classList.replace('flex', 'hidden');
+        modeSignin.classList.add('bg-surface-card', 'text-on-surface', 'shadow-sm');
+        modeRegister.classList.remove('bg-surface-card', 'text-on-surface', 'shadow-sm');
+      });
+      modeRegister.addEventListener('click', () => {
+        panelRegister.classList.replace('hidden', 'flex');
+        panelSignin.classList.replace('flex', 'hidden');
+        modeRegister.classList.add('bg-surface-card', 'text-on-surface', 'shadow-sm');
+        modeSignin.classList.remove('bg-surface-card', 'text-on-surface', 'shadow-sm');
+      });
+      const qsAuth = new URLSearchParams(window.location.search);
+      if (qsAuth.get('mode') === 'register' || qsAuth.get('tab') === 'register') {
+        modeRegister.click();
+      }
+    }
+  </script>
+</body></html>

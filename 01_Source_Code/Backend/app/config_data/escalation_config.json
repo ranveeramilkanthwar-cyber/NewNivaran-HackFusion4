@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "default_windows_hours": {
+    "supervisor": 24,
+    "senior_officer": 12
+  },
+  "ladder": [
+    { "level": "L1_DUTY_OFFICER", "role": "DEPT_OFFICER", "fallback_owner": "Department Duty Officer (L1)" },
+    { "level": "L2_SUPERVISOR", "role": "SUPERVISOR", "fallback_owner": "District Grievance Supervisor (L2)" },
+    { "level": "L3_SENIOR_OFFICER", "role": "NODAL_ADMIN", "fallback_owner": "District Senior Nodal Officer (L3)" },
+    { "level": "HUMAN_INTERVENTION_REQUIRED", "role": "EXECUTIVE", "fallback_owner": "District Collector / Emergency Human Intervention Desk" }
+  ],
+  "preserve_original_age": true,
+  "process_each_trigger_once": true
+}
